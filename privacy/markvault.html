@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkVault — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+    }
+    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); }
+    p, li { color: #e2e8f0; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">100% Local-First &bull; Zero Data Collection</span>
+    <h1>MarkVault Privacy Policy</h1>
+    <p class="meta">Effective Date: December 28, 2026 &bull; Applies to MarkVault Chrome Extension (v1.0.0+)</p>
+
+    <h2>1. Summary</h2>
+    <p>MarkVault is a local-first web and PDF highlighter. We do not operate a backend database for your highlights, we do not require user accounts, and we do not collect, sell, or transmit your browsing history, highlights, notes, or PDF files.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>All highlights, notes, collection folders, and local PDF annotations you create are stored exclusively inside your browser's local <strong>IndexedDB</strong> and <strong>chrome.storage.local</strong> storage. You can export your entire vault to Markdown or JSON at any time, or delete it permanently by clearing extension storage or uninstalling MarkVault.</p>
+
+    <h2>3. Local PDF Files</h2>
+    <p>When you open a local PDF inside MarkVault PDF Studio, the file is read strictly in your browser's local memory via a temporary blob URL. PDF files are never uploaded to any external server.</p>
+
+    <h2>4. Optional Pro License Payments</h2>
+    <p>If you choose to purchase the optional one-time MarkVault Pro upgrade ($12), payment processing and license verification are handled securely by ExtensionPay and Stripe. MarkVault never sees or stores your credit card details. Only your local license status (Free or Pro) is cached in <code>chrome.storage.local</code>.</p>
+
+    <h2>5. Permissions Explained</h2>
+    <ul>
+      <li><strong>sidePanel</strong>: Displays the MarkVault workspace alongside your active browser tab.</li>
+      <li><strong>storage</strong>: Saves local preferences and cached Pro license status.</li>
+      <li><strong>activeTab &amp; contextMenus</strong>: Enables right-click highlighting and scrolling to saved highlights on the active page.</li>
+      <li><strong>Host permissions (&lt;all_urls&gt;)</strong>: Used strictly on-device to restore your saved highlights when you revisit annotated web pages.</li>
+    </ul>
+
+    <h2>6. Contact</h2>
+    <p>For privacy questions or support requests, please use the support link listed on the official MarkVault Chrome Web Store page.</p>
+
+    <footer>
+      &copy; 2026 MarkVault. Built local-first with zero tracking.
+    </footer>
+  </main>
+</body>
+</html>
