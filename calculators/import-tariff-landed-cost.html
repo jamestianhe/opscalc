@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Import Tariff &amp; Landed Cost Margin Calculator | OpsCalc</title>
+  <meta name="description" content="Free US import tariff and landed cost calculator. Model FOB cost, ocean/air freight, base HTS duty, Section 301 tariffs, MPF/HMF customs fees, and true gross margin." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">OP</span><span>OpsCalc Engineering Hub</span></a>
+      <nav class="nav-links">
+        <a href="oee-copq-calculator.html">OEE &amp; COPQ</a>
+        <a href="ab-test-cuped-calculator.html">A/B &amp; CUPED</a>
+        <a href="cloud-gpu-tco-calculator.html">GPU TCO</a>
+        <a class="active" href="import-tariff-landed-cost.html">Import Tariff</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="calc-header">
+      <div>
+        <h1>US Import Tariff &amp; Landed Cost Margin Calculator</h1>
+        <p>Compute true landed unit cost including FOB value, freight, insurance, base HTS duty, Section 301/additional tariffs, statutory MPF caps, HMF, and retail/B2B gross margin.</p>
+      </div>
+      <div class="embed-bar hide-in-embed">
+        <button id="copyEmbedBtn" class="btn btn-secondary" type="button">Copy Embed Code</button>
+        <span id="embedStatus" class="embed-status"></span>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <section class="panel">
+        <h2 class="panel-title">Shipment &amp; Tariff Inputs</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fobUnit">FOB Unit Cost ($)</label>
+            <input id="fobUnit" type="number" min="0.01" step="0.5" value="28.00" />
+          </div>
+          <div class="form-group">
+            <label for="qty">Order Quantity (units)</label>
+            <input id="qty" type="number" min="1" step="50" value="1500" />
+          </div>
+          <div class="form-group">
+            <label for="freight">Freight Total ($)</label>
+            <input id="freight" type="number" min="0" step="100" value="3800" />
+          </div>
+          <div class="form-group">
+            <label for="insPct">Cargo Insurance (% FOB)</label>
+            <input id="insPct" type="number" min="0" max="10" step="0.1" value="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="baseDutyPct">Base HTS Duty (%)</label>
+            <input id="baseDutyPct" type="number" min="0" max="100" step="0.5" value="3.5" />
+          </div>
+          <div class="form-group">
+            <label for="sec301Pct">Section 301 / Add'l Tariff (%)</label>
+            <input id="sec301Pct" type="number" min="0" max="200" step="1" value="25.0" />
+          </div>
+          <div class="form-group">
+            <label for="brokerage">Brokerage &amp; Drayage ($)</label>
+            <input id="brokerage" type="number" min="0" step="50" value="850" />
+          </div>
+          <div class="form-group">
+            <label for="sellPrice">Target Selling Price ($/unit)</label>
+            <input id="sellPrice" type="number" min="0.01" step="1" value="64.00" />
+          </div>
+          <div class="form-group full">
+            <label class="checkbox-row">
+              <input id="includeHmf" type="checkbox" checked />
+              <span>Ocean Shipment: Include Harbor Maintenance Fee (HMF 0.125%)</span>
+            </label>
+            <span class="hint">Merchandise Processing Fee (MPF 0.3464%) is auto-clamped to $32.71 min / $634.62 max.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Landed Cost &amp; Margin Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Landed Unit Cost</div>
+            <div id="kpiUnitCost" class="kpi-value accent">$0.00</div>
+            <div id="kpiMarkup" class="kpi-sub">+0.0% over FOB</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Total Tariffs &amp; Fees</div>
+            <div id="kpiTariffTotal" class="kpi-value danger">$0</div>
+            <div id="kpiTariffPct" class="kpi-sub">0.0% of FOB</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Gross Profit / Unit</div>
+            <div id="kpiGrossProfit" class="kpi-value success">$0.00</div>
+            <div class="kpi-sub">Target Price - Landed</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Gross Margin</div>
+            <div id="kpiMargin" class="kpi-value warning">0.0%</div>
+            <div id="kpiTotalProfit" class="kpi-sub">Total Shipment Profit</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Landed Cost Composition Share</div>
+          <svg id="tariffSvg" viewBox="0 0 600 76" role="img" aria-label="Stacked landed cost composition bar"></svg>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cost Component</th>
+              <th class="num">Total ($)</th>
+              <th class="num">Per Unit ($)</th>
+            </tr>
+          </thead>
+          <tbody id="tariffTableBody"></tbody>
+        </table>
+
+        <div class="promo-card">
+          <div>
+            <h3>Scaling B2B Operations, Compliance &amp; Vendor Readiness?</h3>
+            <p>Explore the full B2B Operations Storefront &mdash; including the SOC 2 Readiness Excel Toolkit ($49), SOC 2 20-Policy Kit ($59), and n8n Automation Blueprints ($39).</p>
+          </div>
+          <a class="btn btn-primary" href="https://onehandmen.gumroad.com" target="_blank" rel="noopener">Visit B2B Storefront</a>
+        </div>
+        <div class="embed-attribution">Powered by <a href="../index.html" target="_blank" rel="noopener">OpsCalc Engineering Hub</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>OpsCalc &mdash; Free US Import Tariff &amp; Landed Cost Margin Calculator.</span>
+      <a href="../index.html">Back to All Calculators</a>
+    </div>
+  </footer>
+
+  <script src="../assets/embed.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const ids = ["fobUnit", "qty", "freight", "insPct", "baseDutyPct", "sec301Pct", "brokerage", "sellPrice", "includeHmf"];
+    const els = {};
+    ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+    function renderStackedBar(segments, total) {
+      const svg = document.getElementById("tariffSvg");
+      const safeTotal = Math.max(1, total);
+      let x = 0;
+      let html = "";
+      segments.forEach(function (s) {
+        const w = (s.val / safeTotal) * 600;
+        if (w > 0.5) {
+          html += '<rect x="' + x.toFixed(1) + '" y="8" width="' + w.toFixed(1) + '" height="28" fill="' + s.color + '"/>';
+          x += w;
+        }
+      });
+      let lx = 0;
+      segments.forEach(function (s) {
+        const pct = ((s.val / safeTotal) * 100).toFixed(1) + "%";
+        html += '<rect x="' + lx + '" y="50" width="10" height="10" rx="2" fill="' + s.color + '"/>';
+        html += '<text x="' + (lx + 15) + '" y="59" fill="#cbd5e1" font-size="11" font-family="sans-serif">' + s.label + ' (' + pct + ')</text>';
+        lx += 148;
+      });
+      svg.innerHTML = html;
+    }
+
+    function calculate() {
+      const fobUnit = Math.max(0, parseFloat(els.fobUnit.value) || 0);
+      const qty = Math.max(1, parseFloat(els.qty.value) || 1);
+      const freight = Math.max(0, parseFloat(els.freight.value) || 0);
+      const insPct = Math.max(0, parseFloat(els.insPct.value) || 0) / 100;
+      const baseDutyPct = Math.max(0, parseFloat(els.baseDutyPct.value) || 0) / 100;
+      const sec301Pct = Math.max(0, parseFloat(els.sec301Pct.value) || 0) / 100;
+      const brokerage = Math.max(0, parseFloat(els.brokerage.value) || 0);
+      const sellPrice = Math.max(0.01, parseFloat(els.sellPrice.value) || 0.01);
+      const includeHmf = els.includeHmf.checked;
+
+      const fobTotal = fobUnit * qty;
+      const insurance = fobTotal * insPct;
+      const baseDuty = fobTotal * baseDutyPct;
+      const sec301 = fobTotal * sec301Pct;
+      const mpfRaw = fobTotal * 0.003464;
+      const mpf = Math.min(634.62, Math.max(32.71, mpfRaw));
+      const hmf = includeHmf ? fobTotal * 0.00125 : 0;
+
+      const tariffsAndFees = baseDuty + sec301 + mpf + hmf;
+      const landedTotal = fobTotal + freight + insurance + tariffsAndFees + brokerage;
+      const landedUnit = landedTotal / qty;
+      const grossProfitUnit = sellPrice - landedUnit;
+      const marginPct = (grossProfitUnit / sellPrice) * 100;
+      const overFobPct = fobUnit > 0 ? ((landedUnit - fobUnit) / fobUnit) * 100 : 0;
+
+      document.getElementById("kpiUnitCost").textContent = window.CalcUtils.fmtCurrency(landedUnit, 2);
+      document.getElementById("kpiMarkup").textContent = "+" + overFobPct.toFixed(1) + "% over FOB";
+      document.getElementById("kpiTariffTotal").textContent = window.CalcUtils.fmtCurrency(tariffsAndFees, 0);
+      document.getElementById("kpiTariffPct").textContent = (fobTotal > 0 ? (tariffsAndFees / fobTotal * 100).toFixed(1) : "0.0") + "% effective tariff/fee rate";
+      const gpEl = document.getElementById("kpiGrossProfit");
+      gpEl.textContent = window.CalcUtils.fmtCurrency(grossProfitUnit, 2);
+      gpEl.className = "kpi-value " + (grossProfitUnit >= 0 ? "success" : "danger");
+      document.getElementById("kpiMargin").textContent = marginPct.toFixed(1) + "%";
+      document.getElementById("kpiTotalProfit").textContent = "Shipment GP: " + window.CalcUtils.fmtCurrency(grossProfitUnit * qty, 0);
+
+      renderStackedBar([
+        { label: "FOB", val: fobTotal, color: "#38bdf8" },
+        { label: "Freight/Ins", val: freight + insurance, color: "#818cf8" },
+        { label: "Tariffs", val: baseDuty + sec301, color: "#f87171" },
+        { label: "Fees/Broker", val: mpf + hmf + brokerage, color: "#fbbf24" }
+      ], landedTotal);
+
+      const rows = [
+        ["FOB Merchandise Value", fobTotal],
+        ["Freight &amp; Cargo Insurance", freight + insurance],
+        ["Base HTS Duty (" + (baseDutyPct * 100).toFixed(1) + "%)", baseDuty],
+        ["Section 301 / Add'l Tariff (" + (sec301Pct * 100).toFixed(1) + "%)", sec301],
+        ["MPF (0.3464% clamped) + HMF", mpf + hmf],
+        ["Customs Brokerage &amp; Drayage", brokerage],
+        ["Total Landed Cost", landedTotal]
+      ];
+      document.getElementById("tariffTableBody").innerHTML = rows.map(function (r, i) {
+        const bold = i === rows.length - 1 ? "font-weight:700;color:#f1f5f9;" : "";
+        return "<tr style='" + bold + "'><td>" + r[0] + "</td><td class='num'>" + window.CalcUtils.fmtCurrency(r[1], 2) + "</td><td class='num'>" + window.CalcUtils.fmtCurrency(r[1] / qty, 2) + "</td></tr>";
+      }).join("");
+    }
+
+    ids.forEach(function (id) {
+      els[id].addEventListener("input", calculate);
+      els[id].addEventListener("change", calculate);
+    });
+    window.CalcUtils.initEmbedButton("copyEmbedBtn", "embedStatus", "US Import Tariff and Landed Cost Calculator");
+    calculate();
+  })();
+  </script>
+</body>
+</html>

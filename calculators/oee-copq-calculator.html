@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturing OEE, Six Sigma PPM &amp; COPQ Calculator | OpsCalc</title>
+  <meta name="description" content="Free interactive Manufacturing OEE, Six Sigma PPM, and Cost of Poor Quality (COPQ) calculator. Estimate annual scrap and rework savings vs. 85% World-Class OEE." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">OP</span><span>OpsCalc Engineering Hub</span></a>
+      <nav class="nav-links">
+        <a class="active" href="oee-copq-calculator.html">OEE &amp; COPQ</a>
+        <a href="ab-test-cuped-calculator.html">A/B &amp; CUPED</a>
+        <a href="cloud-gpu-tco-calculator.html">GPU TCO</a>
+        <a href="import-tariff-landed-cost.html">Import Tariff</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="calc-header">
+      <div>
+        <h1>Manufacturing OEE, Six Sigma PPM &amp; COPQ Calculator</h1>
+        <p>Calculate Availability, Performance, Quality, Overall Equipment Effectiveness (OEE), defect PPM, and annual Cost of Poor Quality savings against the 85% World-Class benchmark.</p>
+      </div>
+      <div class="embed-bar hide-in-embed">
+        <button id="copyEmbedBtn" class="btn btn-secondary" type="button">Copy Embed Code</button>
+        <span id="embedStatus" class="embed-status"></span>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <section class="panel">
+        <h2 class="panel-title">Line &amp; Quality Inputs</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="plannedMin">Planned Time (min/shift)</label>
+            <input id="plannedMin" type="number" min="1" step="1" value="480" />
+          </div>
+          <div class="form-group">
+            <label for="downtimeMin">Unplanned Downtime (min)</label>
+            <input id="downtimeMin" type="number" min="0" step="1" value="58" />
+          </div>
+          <div class="form-group">
+            <label for="idealCycleSec">Ideal Cycle Time (sec/unit)</label>
+            <input id="idealCycleSec" type="number" min="0.1" step="0.5" value="12" />
+          </div>
+          <div class="form-group">
+            <label for="totalUnits">Total Units Produced</label>
+            <input id="totalUnits" type="number" min="1" step="10" value="1850" />
+          </div>
+          <div class="form-group">
+            <label for="scrapUnits">Scrap Units / Shift</label>
+            <input id="scrapUnits" type="number" min="0" step="1" value="42" />
+          </div>
+          <div class="form-group">
+            <label for="reworkUnits">Rework Units / Shift</label>
+            <input id="reworkUnits" type="number" min="0" step="1" value="35" />
+          </div>
+          <div class="form-group">
+            <label for="scrapCost">Scrap Cost ($/unit)</label>
+            <input id="scrapCost" type="number" min="0" step="1" value="18" />
+          </div>
+          <div class="form-group">
+            <label for="reworkCost">Rework Cost ($/unit)</label>
+            <input id="reworkCost" type="number" min="0" step="1" value="7.5" />
+          </div>
+          <div class="form-group">
+            <label for="shiftsYear">Shifts per Year</label>
+            <input id="shiftsYear" type="number" min="1" step="10" value="500" />
+          </div>
+          <div class="form-group">
+            <label for="unitMargin">Contribution Margin ($/unit)</label>
+            <input id="unitMargin" type="number" min="0" step="1" value="14" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">OEE &amp; COPQ Results</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Overall OEE</div>
+            <div id="kpiOee" class="kpi-value accent">0.0%</div>
+            <div id="kpiGap" class="kpi-sub">Gap to 85% World-Class</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Defect Rate (PPM)</div>
+            <div id="kpiPpm" class="kpi-value warning">0</div>
+            <div id="kpiSigma" class="kpi-sub">Est. Sigma Level</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Annual COPQ</div>
+            <div id="kpiCopq" class="kpi-value danger">$0</div>
+            <div class="kpi-sub">Scrap + Rework / Year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">85% OEE Upside</div>
+            <div id="kpiSavings" class="kpi-value success">$0</div>
+            <div class="kpi-sub">Est. Annual Margin Recovery</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">OEE Component Breakdown vs. 85% World-Class Target</div>
+          <svg id="oeeSvg" viewBox="0 0 600 185" role="img" aria-label="OEE component breakdown chart"></svg>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="num">Value</th>
+              <th class="num">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="oeeTableBody"></tbody>
+        </table>
+
+        <div class="promo-card">
+          <div>
+            <h3>Want Automated Multi-Line OEE &amp; COPQ Dashboards?</h3>
+            <p>Get the complete Manufacturing Quality, OEE &amp; COPQ BI Starter Kit ($39) with Power BI / Excel Pareto templates, SPC control charts, and executive PAF cost models.</p>
+          </div>
+          <a class="btn btn-primary" href="https://onehandmen.gumroad.com/l/ieckrt" target="_blank" rel="noopener">Get BI Starter Kit ($39)</a>
+        </div>
+        <div class="embed-attribution">Powered by <a href="../index.html" target="_blank" rel="noopener">OpsCalc Engineering Hub</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>OpsCalc &mdash; Free Manufacturing OEE &amp; COPQ Calculator.</span>
+      <a href="../index.html">Back to All Calculators</a>
+    </div>
+  </footer>
+
+  <script src="../assets/embed.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const ids = ["plannedMin", "downtimeMin", "idealCycleSec", "totalUnits", "scrapUnits", "reworkUnits", "scrapCost", "reworkCost", "shiftsYear", "unitMargin"];
+    const els = {};
+    ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+    function estimateSigma(ppm) {
+      if (ppm <= 3.4) return "6.0 sigma";
+      if (ppm <= 233) return "5.0 sigma";
+      if (ppm <= 6210) return "4.0 sigma";
+      if (ppm <= 66807) return "3.0 sigma";
+      if (ppm <= 308538) return "2.0 sigma";
+      return "< 2.0 sigma";
+    }
+
+    function renderBarChart(avail, perf, qual, oee) {
+      const svg = document.getElementById("oeeSvg");
+      const rows = [
+        { label: "Availability", val: avail, color: "#38bdf8" },
+        { label: "Performance", val: perf, color: "#818cf8" },
+        { label: "Quality", val: qual, color: "#34d399" },
+        { label: "Overall OEE", val: oee, color: oee >= 85 ? "#34d399" : (oee >= 65 ? "#fbbf24" : "#f87171") }
+      ];
+      const barLeft = 115;
+      const barWidth = 420;
+      const targetX = barLeft + 0.85 * barWidth;
+      let html = '<rect x="0" y="0" width="600" height="185" fill="transparent"/>';
+      rows.forEach(function (r, idx) {
+        const y = 20 + idx * 38;
+        const clamped = Math.max(0, Math.min(100, r.val));
+        const w = (clamped / 100) * barWidth;
+        html += '<text x="8" y="' + (y + 15) + '" fill="#cbd5e1" font-size="12" font-family="sans-serif">' + r.label + '</text>';
+        html += '<rect x="' + barLeft + '" y="' + y + '" width="' + barWidth + '" height="22" rx="5" fill="#1e293b"/>';
+        html += '<rect x="' + barLeft + '" y="' + y + '" width="' + w.toFixed(1) + '" height="22" rx="5" fill="' + r.color + '"/>';
+        html += '<text x="' + (barLeft + barWidth + 10) + '" y="' + (y + 15) + '" fill="#f1f5f9" font-size="12" font-family="monospace" font-weight="700">' + r.val.toFixed(1) + '%</text>';
+      });
+      html += '<line x1="' + targetX.toFixed(1) + '" y1="10" x2="' + targetX.toFixed(1) + '" y2="170" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      html += '<text x="' + (targetX - 42).toFixed(1) + '" y="181" fill="#fbbf24" font-size="10" font-family="monospace">85% Target</text>';
+      svg.innerHTML = html;
+    }
+
+    function calculate() {
+      const planned = Math.max(1, parseFloat(els.plannedMin.value) || 0);
+      const downtime = Math.max(0, Math.min(planned, parseFloat(els.downtimeMin.value) || 0));
+      const runTime = Math.max(0, planned - downtime);
+      const idealCycle = Math.max(0.01, parseFloat(els.idealCycleSec.value) || 1);
+      const totalUnits = Math.max(1, parseFloat(els.totalUnits.value) || 0);
+      const scrap = Math.max(0, Math.min(totalUnits, parseFloat(els.scrapUnits.value) || 0));
+      const rework = Math.max(0, Math.min(totalUnits - scrap, parseFloat(els.reworkUnits.value) || 0));
+      const goodFirstPass = Math.max(0, totalUnits - scrap - rework);
+      const scrapCost = Math.max(0, parseFloat(els.scrapCost.value) || 0);
+      const reworkCost = Math.max(0, parseFloat(els.reworkCost.value) || 0);
+      const shifts = Math.max(1, parseFloat(els.shiftsYear.value) || 1);
+      const margin = Math.max(0, parseFloat(els.unitMargin.value) || 0);
+
+      const avail = (runTime / planned) * 100;
+      const perf = runTime > 0 ? Math.min(120, ((idealCycle * totalUnits) / (runTime * 60)) * 100) : 0;
+      const qual = (goodFirstPass / totalUnits) * 100;
+      const oee = (avail / 100) * (Math.min(100, perf) / 100) * (qual / 100) * 100;
+      const gap = Math.max(0, 85 - oee);
+
+      const defectTotal = scrap + rework;
+      const ppm = (defectTotal / totalUnits) * 1000000;
+      const annualScrap = scrap * scrapCost * shifts;
+      const annualRework = rework * reworkCost * shifts;
+      const annualCopq = annualScrap + annualRework;
+
+      const theoreticalUnitsPerShift = (planned * 60) / idealCycle;
+      const targetGoodUnitsPerShift = theoreticalUnitsPerShift * 0.85;
+      const extraGoodUnitsYear = Math.max(0, targetGoodUnitsPerShift - goodFirstPass) * shifts;
+      const oeeUpside = extraGoodUnitsYear * margin;
+
+      document.getElementById("kpiOee").textContent = window.CalcUtils.fmtPercent(oee, 1);
+      document.getElementById("kpiGap").textContent = gap > 0 ? ("-" + gap.toFixed(1) + " pts vs. 85% World-Class") : "Meets/exceeds 85% World-Class";
+      document.getElementById("kpiPpm").textContent = window.CalcUtils.fmtNumber(Math.round(ppm), 0);
+      document.getElementById("kpiSigma").textContent = "Approx. " + estimateSigma(ppm) + " (1.5s shift)";
+      document.getElementById("kpiCopq").textContent = window.CalcUtils.fmtCurrency(annualCopq, 0);
+      document.getElementById("kpiSavings").textContent = window.CalcUtils.fmtCurrency(oeeUpside, 0);
+
+      renderBarChart(avail, Math.min(100, perf), qual, oee);
+
+      const rows = [
+        ["Run Time / Shift", runTime.toFixed(0) + " min", "Planned " + planned.toFixed(0) + " min - Downtime " + downtime.toFixed(0) + " min"],
+        ["First-Pass Good Units / Shift", window.CalcUtils.fmtNumber(goodFirstPass, 0), "Out of " + window.CalcUtils.fmtNumber(totalUnits, 0) + " total produced"],
+        ["Annual Scrap Cost", window.CalcUtils.fmtCurrency(annualScrap, 0), window.CalcUtils.fmtNumber(scrap * shifts, 0) + " scrapped units/yr"],
+        ["Annual Rework Cost", window.CalcUtils.fmtCurrency(annualRework, 0), window.CalcUtils.fmtNumber(rework * shifts, 0) + " reworked units/yr"],
+        ["Recoverable Good Units at 85% OEE", window.CalcUtils.fmtNumber(Math.round(extraGoodUnitsYear), 0) + " units/yr", "Valued at " + window.CalcUtils.fmtCurrency(margin, 2) + "/unit margin"]
+      ];
+      document.getElementById("oeeTableBody").innerHTML = rows.map(function (r) {
+        return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td class='num' style='color:#94a3b8'>" + r[2] + "</td></tr>";
+      }).join("");
+    }
+
+    ids.forEach(function (id) { els[id].addEventListener("input", calculate); });
+    window.CalcUtils.initEmbedButton("copyEmbedBtn", "embedStatus", "Manufacturing OEE and COPQ Calculator");
+    calculate();
+  })();
+  </script>
+</body>
+</html>

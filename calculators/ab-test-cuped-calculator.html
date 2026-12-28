@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A/B Test Sample Size, MDE &amp; CUPED Variance Reduction Calculator | OpsCalc</title>
+  <meta name="description" content="Free interactive A/B test sample size and CUPED variance reduction calculator. See exact sample reduction and experiment days saved using pre-period correlation rho." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">OP</span><span>OpsCalc Engineering Hub</span></a>
+      <nav class="nav-links">
+        <a href="oee-copq-calculator.html">OEE &amp; COPQ</a>
+        <a class="active" href="ab-test-cuped-calculator.html">A/B &amp; CUPED</a>
+        <a href="cloud-gpu-tco-calculator.html">GPU TCO</a>
+        <a href="import-tariff-landed-cost.html">Import Tariff</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="calc-header">
+      <div>
+        <h1>A/B Test Sample Size, MDE &amp; CUPED Calculator</h1>
+        <p>Estimate required sample size per variant and test runtime, then model how much faster you can ship experiments with CUPED pre-experiment variance reduction (1 &minus; &rho;&sup2;).</p>
+      </div>
+      <div class="embed-bar hide-in-embed">
+        <button id="copyEmbedBtn" class="btn btn-secondary" type="button">Copy Embed Code</button>
+        <span id="embedStatus" class="embed-status"></span>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <section class="panel">
+        <h2 class="panel-title">Experiment Parameters</h2>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="metricType">Metric Type</label>
+            <select id="metricType">
+              <option value="proportion" selected>Conversion Rate (Proportion %)</option>
+              <option value="continuous">Continuous Metric (Mean &amp; Std Dev)</option>
+            </select>
+          </div>
+          <div class="form-group" id="groupBaseRate">
+            <label for="baseRate">Baseline Conversion (%)</label>
+            <input id="baseRate" type="number" min="0.01" max="99.9" step="0.1" value="5.0" />
+          </div>
+          <div class="form-group" id="groupBaseMean" style="display:none;">
+            <label for="baseMean">Baseline Mean</label>
+            <input id="baseMean" type="number" step="0.1" value="42.0" />
+          </div>
+          <div class="form-group" id="groupBaseStd" style="display:none;">
+            <label for="baseStd">Baseline Std Dev</label>
+            <input id="baseStd" type="number" min="0.01" step="0.1" value="65.0" />
+          </div>
+          <div class="form-group">
+            <label for="mdeRel">Relative MDE Lift (%)</label>
+            <input id="mdeRel" type="number" min="0.5" max="200" step="0.5" value="8.0" />
+          </div>
+          <div class="form-group">
+            <label for="alpha">Significance Level (&alpha;)</label>
+            <select id="alpha">
+              <option value="0.10">0.10 (90% conf)</option>
+              <option value="0.05" selected>0.05 (95% conf)</option>
+              <option value="0.01">0.01 (99% conf)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="power">Statistical Power (1-&beta;)</label>
+            <select id="power">
+              <option value="0.80" selected>0.80 (80%)</option>
+              <option value="0.85">0.85 (85%)</option>
+              <option value="0.90">0.90 (90%)</option>
+              <option value="0.95">0.95 (95%)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dailyTraffic">Daily Traffic / Variant</label>
+            <input id="dailyTraffic" type="number" min="10" step="100" value="3500" />
+          </div>
+          <div class="form-group">
+            <label for="rho">CUPED Pre-Period &rho; (0 - 0.90)</label>
+            <input id="rho" type="number" min="0" max="0.90" step="0.05" value="0.60" />
+            <span class="hint">Typical e-commerce/SaaS &rho;: 0.45 &ndash; 0.75</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Sample Size &amp; Runtime Impact</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Standard Sample / Arm</div>
+            <div id="kpiStdN" class="kpi-value">0</div>
+            <div id="kpiStdDays" class="kpi-sub">0.0 days</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">CUPED Sample / Arm</div>
+            <div id="kpiCupedN" class="kpi-value accent">0</div>
+            <div id="kpiCupedDays" class="kpi-sub">0.0 days</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Variance Reduction</div>
+            <div id="kpiVarRed" class="kpi-value success">0.0%</div>
+            <div class="kpi-sub">Formula: &rho;&sup2; &times; 100%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Experiment Days Saved</div>
+            <div id="kpiDaysSaved" class="kpi-value warning">0.0 d</div>
+            <div id="kpiTotalSaved" class="kpi-sub">0 total users saved</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Standard A/B vs. CUPED Sample Size per Variant</div>
+          <svg id="cupedSvg" viewBox="0 0 600 130" role="img" aria-label="Standard vs CUPED sample size comparison"></svg>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th class="num">Standard A/B</th>
+              <th class="num">With CUPED</th>
+            </tr>
+          </thead>
+          <tbody id="cupedTableBody"></tbody>
+        </table>
+
+        <div class="promo-card">
+          <div>
+            <h3>Automate SRM Checks, CUPED Analysis &amp; SQL Audits with AI Agents</h3>
+            <p>Grab the AI Agent Analytics Skill Pack ($29) with production-ready experimentation diagnostics, SRM chi-square guardrails, and SQL query audit workflows.</p>
+          </div>
+          <a class="btn btn-primary" href="https://onehandmen.gumroad.com/l/caskk" target="_blank" rel="noopener">Get Analytics Skill Pack ($29)</a>
+        </div>
+        <div class="embed-attribution">Powered by <a href="../index.html" target="_blank" rel="noopener">OpsCalc Engineering Hub</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>OpsCalc &mdash; Free A/B Test &amp; CUPED Sample Size Calculator.</span>
+      <a href="../index.html">Back to All Calculators</a>
+    </div>
+  </footer>
+
+  <script src="../assets/embed.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const zTable = {
+      "0.10": 1.64485,
+      "0.05": 1.95996,
+      "0.01": 2.57583,
+      "0.80": 0.84162,
+      "0.85": 1.03643,
+      "0.90": 1.28155,
+      "0.95": 1.64485
+    };
+
+    const metricType = document.getElementById("metricType");
+    const baseRate = document.getElementById("baseRate");
+    const baseMean = document.getElementById("baseMean");
+    const baseStd = document.getElementById("baseStd");
+    const mdeRel = document.getElementById("mdeRel");
+    const alpha = document.getElementById("alpha");
+    const power = document.getElementById("power");
+    const dailyTraffic = document.getElementById("dailyTraffic");
+    const rhoInput = document.getElementById("rho");
+
+    function toggleMetricFields() {
+      const isProp = metricType.value === "proportion";
+      document.getElementById("groupBaseRate").style.display = isProp ? "flex" : "none";
+      document.getElementById("groupBaseMean").style.display = isProp ? "none" : "flex";
+      document.getElementById("groupBaseStd").style.display = isProp ? "none" : "flex";
+    }
+
+    function renderSvg(stdN, cupedN) {
+      const svg = document.getElementById("cupedSvg");
+      const maxVal = Math.max(1, stdN);
+      const barLeft = 115;
+      const barMaxW = 375;
+      const wStd = (stdN / maxVal) * barMaxW;
+      const wCup = (cupedN / maxVal) * barMaxW;
+      let html = "";
+      html += '<text x="8" y="42" fill="#cbd5e1" font-size="12" font-family="sans-serif">Standard A/B</text>';
+      html += '<rect x="' + barLeft + '" y="24" width="' + barMaxW + '" height="26" rx="5" fill="#1e293b"/>';
+      html += '<rect x="' + barLeft + '" y="24" width="' + wStd.toFixed(1) + '" height="26" rx="5" fill="#64748b"/>';
+      html += '<text x="' + (barLeft + barMaxW + 10) + '" y="42" fill="#f1f5f9" font-size="12" font-family="monospace" font-weight="700">' + window.CalcUtils.fmtNumber(stdN, 0) + '</text>';
+
+      html += '<text x="8" y="92" fill="#38bdf8" font-size="12" font-family="sans-serif" font-weight="600">With CUPED</text>';
+      html += '<rect x="' + barLeft + '" y="74" width="' + barMaxW + '" height="26" rx="5" fill="#1e293b"/>';
+      html += '<rect x="' + barLeft + '" y="74" width="' + wCup.toFixed(1) + '" height="26" rx="5" fill="#38bdf8"/>';
+      html += '<text x="' + (barLeft + barMaxW + 10) + '" y="92" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">' + window.CalcUtils.fmtNumber(cupedN, 0) + '</text>';
+      svg.innerHTML = html;
+    }
+
+    function calculate() {
+      toggleMetricFields();
+      const zAlpha = zTable[alpha.value] || 1.95996;
+      const zBeta = zTable[power.value] || 0.84162;
+      const relLift = Math.max(0.001, (parseFloat(mdeRel.value) || 1) / 100);
+      const daily = Math.max(1, parseFloat(dailyTraffic.value) || 100);
+      const rho = Math.max(0, Math.min(0.95, parseFloat(rhoInput.value) || 0));
+
+      let stdN = 0;
+      let absDelta = "";
+      if (metricType.value === "proportion") {
+        const p1 = Math.max(0.0001, Math.min(0.999, (parseFloat(baseRate.value) || 1) / 100));
+        const p2 = Math.min(0.9999, p1 * (1 + relLift));
+        const delta = Math.max(0.00001, Math.abs(p2 - p1));
+        const pBar = (p1 + p2) / 2;
+        const num = Math.pow(zAlpha * Math.sqrt(2 * pBar * (1 - pBar)) + zBeta * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2);
+        stdN = Math.ceil(num / (delta * delta));
+        absDelta = (delta * 100).toFixed(2) + " pp (" + (p1 * 100).toFixed(2) + "% -> " + (p2 * 100).toFixed(2) + "%)";
+      } else {
+        const mu = parseFloat(baseMean.value) || 1;
+        const sd = Math.max(0.0001, parseFloat(baseStd.value) || 1);
+        const delta = Math.max(0.00001, Math.abs(mu * relLift));
+        stdN = Math.ceil((2 * sd * sd * Math.pow(zAlpha + zBeta, 2)) / (delta * delta));
+        absDelta = delta.toFixed(2) + " units (" + mu.toFixed(2) + " -> " + (mu + delta).toFixed(2) + ")";
+      }
+
+      const varFactor = Math.max(0.05, 1 - rho * rho);
+      const cupedN = Math.ceil(stdN * varFactor);
+      const stdDays = stdN / daily;
+      const cupedDays = cupedN / daily;
+      const daysSaved = Math.max(0, stdDays - cupedDays);
+      const totalSaved = Math.max(0, (stdN - cupedN) * 2);
+
+      document.getElementById("kpiStdN").textContent = window.CalcUtils.fmtNumber(stdN, 0);
+      document.getElementById("kpiStdDays").textContent = stdDays.toFixed(1) + " days at " + window.CalcUtils.fmtNumber(daily, 0) + "/day";
+      document.getElementById("kpiCupedN").textContent = window.CalcUtils.fmtNumber(cupedN, 0);
+      document.getElementById("kpiCupedDays").textContent = cupedDays.toFixed(1) + " days (" + (100 * varFactor).toFixed(0) + "% of baseline)";
+      document.getElementById("kpiVarRed").textContent = (rho * rho * 100).toFixed(1) + "%";
+      document.getElementById("kpiDaysSaved").textContent = daysSaved.toFixed(1) + " d";
+      document.getElementById("kpiTotalSaved").textContent = window.CalcUtils.fmtNumber(totalSaved, 0) + " total users saved (2 arms)";
+
+      renderSvg(stdN, cupedN);
+
+      const rows = [
+        ["Absolute Effect Size (MDE)", absDelta, absDelta],
+        ["Sample Size per Variant", window.CalcUtils.fmtNumber(stdN, 0), window.CalcUtils.fmtNumber(cupedN, 0)],
+        ["Total Sample (Control + Treatment)", window.CalcUtils.fmtNumber(stdN * 2, 0), window.CalcUtils.fmtNumber(cupedN * 2, 0)],
+        ["Estimated Runtime (Days)", stdDays.toFixed(1) + " days", cupedDays.toFixed(1) + " days"],
+        ["Velocity Multiplier", "1.00x", (1 / varFactor).toFixed(2) + "x faster"]
+      ];
+      document.getElementById("cupedTableBody").innerHTML = rows.map(function (r) {
+        return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td class='num' style='color:#38bdf8'>" + r[2] + "</td></tr>";
+      }).join("");
+    }
+
+    [metricType, baseRate, baseMean, baseStd, mdeRel, alpha, power, dailyTraffic, rhoInput].forEach(function (el) {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+    window.CalcUtils.initEmbedButton("copyEmbedBtn", "embedStatus", "A/B Test and CUPED Sample Size Calculator");
+    calculate();
+  })();
+  </script>
+</body>
+</html>

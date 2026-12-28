@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud GPU vs. On-Premises AI Inference TCO Calculator | OpsCalc</title>
+  <meta name="description" content="Compare hourly cloud GPU inference spend vs. on-premises hardware CapEx, power draw, PUE, and electricity rates with a 12/24/36-month TCO breakeven chart." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">OP</span><span>OpsCalc Engineering Hub</span></a>
+      <nav class="nav-links">
+        <a href="oee-copq-calculator.html">OEE &amp; COPQ</a>
+        <a href="ab-test-cuped-calculator.html">A/B &amp; CUPED</a>
+        <a class="active" href="cloud-gpu-tco-calculator.html">GPU TCO</a>
+        <a href="import-tariff-landed-cost.html">Import Tariff</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="calc-header">
+      <div>
+        <h1>Cloud GPU vs. On-Premises AI Inference TCO Calculator</h1>
+        <p>Model 12, 24, and 36-month total cost of ownership for AI inference workloads across GPU count, utilization, cloud hourly rates, hardware CapEx, PUE, and power costs.</p>
+      </div>
+      <div class="embed-bar hide-in-embed">
+        <button id="copyEmbedBtn" class="btn btn-secondary" type="button">Copy Embed Code</button>
+        <span id="embedStatus" class="embed-status"></span>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <section class="panel">
+        <h2 class="panel-title">Cluster &amp; Cost Inputs</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="gpuCount">Number of GPUs</label>
+            <input id="gpuCount" type="number" min="1" step="1" value="8" />
+          </div>
+          <div class="form-group">
+            <label for="utilPct">Average Utilization (%)</label>
+            <input id="utilPct" type="number" min="5" max="100" step="5" value="65" />
+          </div>
+          <div class="form-group">
+            <label for="cloudRate">Cloud Rate ($/GPU/hr)</label>
+            <input id="cloudRate" type="number" min="0.1" step="0.1" value="2.80" />
+          </div>
+          <div class="form-group">
+            <label for="gpuCapex">Hardware CapEx ($/GPU)</label>
+            <input id="gpuCapex" type="number" min="500" step="500" value="26000" />
+          </div>
+          <div class="form-group">
+            <label for="serverOverhead">Host Server / Net CapEx ($)</label>
+            <input id="serverOverhead" type="number" min="0" step="1000" value="32000" />
+          </div>
+          <div class="form-group">
+            <label for="powerKw">Power Draw / GPU (kW)</label>
+            <input id="powerKw" type="number" min="0.05" step="0.05" value="0.70" />
+          </div>
+          <div class="form-group">
+            <label for="pue">Facility PUE</label>
+            <input id="pue" type="number" min="1.0" max="2.5" step="0.05" value="1.35" />
+          </div>
+          <div class="form-group">
+            <label for="elecRate">Electricity ($/kWh)</label>
+            <input id="elecRate" type="number" min="0.01" step="0.01" value="0.14" />
+          </div>
+          <div class="form-group full">
+            <label for="annualOps">Annual Colo / Maintenance / Ops ($/yr)</label>
+            <input id="annualOps" type="number" min="0" step="1000" value="18000" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">36-Month Cumulative TCO Comparison</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Breakeven Point</div>
+            <div id="kpiBreakeven" class="kpi-value accent">0.0 mo</div>
+            <div id="kpiWinner" class="kpi-sub">On-prem payback period</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Cloud Spend</div>
+            <div id="kpiCloudMo" class="kpi-value warning">$0</div>
+            <div class="kpi-sub">At selected utilization</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly On-Prem OpEx</div>
+            <div id="kpiOnPremMo" class="kpi-value">$0</div>
+            <div id="kpiCapexSub" class="kpi-sub">Power + Colo/Ops</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">36-Mo Net Savings</div>
+            <div id="kpi36Sav" class="kpi-value success">$0</div>
+            <div class="kpi-sub">Cloud minus On-Prem</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Cumulative Spend Curve: Cloud (Amber) vs. On-Premises (Cyan) &mdash; Months 0 to 36</div>
+          <svg id="tcoSvg" viewBox="0 0 600 220" role="img" aria-label="36-month cumulative TCO breakeven chart"></svg>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Horizon</th>
+              <th class="num">Cloud Cumulative</th>
+              <th class="num">On-Prem Cumulative</th>
+              <th class="num">Delta (Cloud - On-Prem)</th>
+            </tr>
+          </thead>
+          <tbody id="tcoTableBody"></tbody>
+        </table>
+
+        <div class="promo-card">
+          <div>
+            <h3>Automate AI Ops, Cost Alerts &amp; B2B Workflows Without SaaS Bloat</h3>
+            <p>Deploy production-ready n8n B2B Automation Blueprints ($39) with Slack/Email cost-threshold guardrails, webhook retry queues, and CRM/Sheet sync pipelines.</p>
+          </div>
+          <a class="btn btn-primary" href="https://onehandmen.gumroad.com/l/bpkle" target="_blank" rel="noopener">Get n8n Blueprints ($39)</a>
+        </div>
+        <div class="embed-attribution">Powered by <a href="../index.html" target="_blank" rel="noopener">OpsCalc Engineering Hub</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>OpsCalc &mdash; Free Cloud GPU vs. On-Premises AI Inference TCO Calculator.</span>
+      <a href="../index.html">Back to All Calculators</a>
+    </div>
+  </footer>
+
+  <script src="../assets/embed.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const ids = ["gpuCount", "utilPct", "cloudRate", "gpuCapex", "serverOverhead", "powerKw", "pue", "elecRate", "annualOps"];
+    const els = {};
+    ids.forEach(function (id) { els[id] = document.getElementById(id); });
+
+    function renderLineChart(cloudMo, capex, onPremMo, breakevenMo) {
+      const svg = document.getElementById("tcoSvg");
+      const padL = 70, padR = 24, padT = 18, padB = 32;
+      const w = 600 - padL - padR;
+      const h = 220 - padT - padB;
+      const cloud36 = cloudMo * 36;
+      const onPrem36 = capex + onPremMo * 36;
+      const maxY = Math.max(1000, cloud36, onPrem36) * 1.08;
+
+      function xOf(m) { return padL + (m / 36) * w; }
+      function yOf(v) { return padT + h - (v / maxY) * h; }
+
+      let html = "";
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (frac) {
+        const val = maxY * frac;
+        const y = yOf(val);
+        html += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + w) + '" y2="' + y.toFixed(1) + '" stroke="#1e293b" stroke-width="1"/>';
+        const label = val >= 1000000 ? ("$" + (val / 1000000).toFixed(1) + "M") : ("$" + Math.round(val / 1000) + "k");
+        html += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">' + label + '</text>';
+      });
+
+      [0, 12, 24, 36].forEach(function (m) {
+        const x = xOf(m);
+        html += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (padT + h) + '" stroke="#1e293b" stroke-width="1"/>';
+        html += '<text x="' + x.toFixed(1) + '" y="' + (padT + h + 18) + '" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">M' + m + '</text>';
+      });
+
+      html += '<line x1="' + xOf(0).toFixed(1) + '" y1="' + yOf(0).toFixed(1) + '" x2="' + xOf(36).toFixed(1) + '" y2="' + yOf(cloud36).toFixed(1) + '" stroke="#fbbf24" stroke-width="2.5"/>';
+      html += '<line x1="' + xOf(0).toFixed(1) + '" y1="' + yOf(capex).toFixed(1) + '" x2="' + xOf(36).toFixed(1) + '" y2="' + yOf(onPrem36).toFixed(1) + '" stroke="#38bdf8" stroke-width="2.5"/>';
+
+      if (breakevenMo > 0 && breakevenMo <= 36) {
+        const bx = xOf(breakevenMo);
+        const by = yOf(cloudMo * breakevenMo);
+        html += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="5" fill="#34d399" stroke="#0b1120" stroke-width="2"/>';
+        html += '<text x="' + Math.min(510, bx + 8).toFixed(1) + '" y="' + Math.max(28, by - 8).toFixed(1) + '" fill="#34d399" font-size="11" font-family="monospace" font-weight="700">BE: ' + breakevenMo.toFixed(1) + 'm</text>';
+      }
+      svg.innerHTML = html;
+    }
+
+    function calculate() {
+      const gpus = Math.max(1, parseFloat(els.gpuCount.value) || 1);
+      const util = Math.max(1, Math.min(100, parseFloat(els.utilPct.value) || 50)) / 100;
+      const cloudRate = Math.max(0, parseFloat(els.cloudRate.value) || 0);
+      const gpuCapex = Math.max(0, parseFloat(els.gpuCapex.value) || 0);
+      const overhead = Math.max(0, parseFloat(els.serverOverhead.value) || 0);
+      const powerKw = Math.max(0, parseFloat(els.powerKw.value) || 0);
+      const pue = Math.max(1, parseFloat(els.pue.value) || 1);
+      const elecRate = Math.max(0, parseFloat(els.elecRate.value) || 0);
+      const annualOps = Math.max(0, parseFloat(els.annualOps.value) || 0);
+
+      const hoursPerMonth = 730;
+      const cloudMo = gpus * cloudRate * hoursPerMonth * util;
+      const capex = gpus * gpuCapex + overhead;
+      // Idle power ~35% of TDP + active utilization scaling
+      const effectivePowerFactor = 0.35 + 0.65 * util;
+      const powerMo = gpus * powerKw * effectivePowerFactor * pue * hoursPerMonth * elecRate;
+      const onPremMo = powerMo + (annualOps / 12);
+
+      const monthlyDiff = cloudMo - onPremMo;
+      const breakevenMo = monthlyDiff > 0 ? (capex / monthlyDiff) : Infinity;
+
+      const horizons = [12, 24, 36];
+      const sav36 = (cloudMo * 36) - (capex + onPremMo * 36);
+
+      document.getElementById("kpiBreakeven").textContent = isFinite(breakevenMo) ? (breakevenMo.toFixed(1) + " mo") : "Never";
+      document.getElementById("kpiWinner").textContent = isFinite(breakevenMo) && breakevenMo <= 36 ? "On-prem wins within 36 mo" : "Cloud remains cheaper";
+      document.getElementById("kpiCloudMo").textContent = window.CalcUtils.fmtCurrency(cloudMo, 0);
+      document.getElementById("kpiOnPremMo").textContent = window.CalcUtils.fmtCurrency(onPremMo, 0);
+      document.getElementById("kpiCapexSub").textContent = "Upfront CapEx: " + window.CalcUtils.fmtCurrency(capex, 0);
+      const savEl = document.getElementById("kpi36Sav");
+      savEl.textContent = window.CalcUtils.fmtCurrency(sav36, 0);
+      savEl.className = "kpi-value " + (sav36 >= 0 ? "success" : "danger");
+
+      renderLineChart(cloudMo, capex, onPremMo, breakevenMo);
+
+      document.getElementById("tcoTableBody").innerHTML = horizons.map(function (m) {
+        const c = cloudMo * m;
+        const o = capex + onPremMo * m;
+        const d = c - o;
+        const color = d >= 0 ? "#34d399" : "#f87171";
+        return "<tr><td>" + m + " Months</td><td class='num'>" + window.CalcUtils.fmtCurrency(c, 0) + "</td><td class='num'>" + window.CalcUtils.fmtCurrency(o, 0) + "</td><td class='num' style='color:" + color + "'>" + window.CalcUtils.fmtCurrency(d, 0) + "</td></tr>";
+      }).join("");
+    }
+
+    ids.forEach(function (id) { els[id].addEventListener("input", calculate); });
+    window.CalcUtils.initEmbedButton("copyEmbedBtn", "embedStatus", "Cloud GPU vs On-Premises AI Inference TCO Calculator");
+    calculate();
+  })();
+  </script>
+</body>
+</html>
