@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeilBlur — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+    }
+    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); }
+    p, li { color: #e2e8f0; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">100% Local-First &bull; Zero Data Collection</span>
+    <h1>VeilBlur Privacy Policy</h1>
+    <p class="meta">Effective Date: December 28, 2026 &bull; Applies to VeilBlur Browser Extension (v1.0.0+)</p>
+
+    <h2>1. Summary</h2>
+    <p>VeilBlur is a 100% local PII redaction and clean screenshot extension. We do not operate any backend servers, do not require user accounts, and never upload your screenshots, page content, or detected PII to any external service.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>All PII pattern scanning, DOM element blurring, and PNG screenshot rendering run exclusively inside your browser. Optional per-domain CSS blur rules and your cached Pro license status are stored only in local extension storage.</p>
+
+    <h2>3. Optional Pro License Payments</h2>
+    <p>If you choose to purchase the optional one-time VeilBlur Pro upgrade ($14 USD), payment processing and license verification are handled securely by ExtensionPay and Stripe. VeilBlur never sees or stores your payment card details. Only your local license status (Free or Pro) is cached in your browser's local extension storage.</p>
+
+    <h2>4. Permissions Explained</h2>
+    <ul>
+      <li><strong>activeTab</strong>: Allows VeilBlur to apply blur filters and capture a clean PNG of the active tab only when you invoke it.</li>
+      <li><strong>scripting</strong>: Injects the local blur overlay and PII detection script into the active tab on demand.</li>
+      <li><strong>storage</strong>: Stores your saved per-domain blur rules, settings, and cached Pro license status locally.</li>
+    </ul>
+
+    <h2>5. Contact</h2>
+    <p>For privacy questions or support requests, email <a href="mailto:jamestianhe@gmail.com" style="color: var(--accent);">jamestianhe@gmail.com</a>.</p>
+
+    <footer>
+      &copy; 2026 VeilBlur. Built local-first with zero tracking.
+    </footer>
+  </main>
+</body>
+</html>
