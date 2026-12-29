@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — SheetDedupe Pro</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.65; }
+    h1, h2 { color: #0f766e; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — SheetDedupe Pro</h1>
+  <p><strong>Effective Date:</strong> December 28, 2026</p>
+  <p>SheetDedupe Pro is a Google Sheets add-on designed with strict data minimization. Your spreadsheet data stays inside Google Sheets.</p>
+
+  <h2>1. Data We Access</h2>
+  <p>SheetDedupe Pro uses the narrow OAuth scope <code>https://www.googleapis.com/auth/spreadsheets.currentonly</code>. It can only read and modify the single spreadsheet in which you actively open the add-on. It cannot list, read, or access any other files in your Google Drive.</p>
+
+  <h2>2. Data Transmission</h2>
+  <ul>
+    <li><strong>Spreadsheet Contents:</strong> Never sent to any external server, database, or third-party analytics service. All duplicate detection, fuzzy matching, highlighting, and row removal execute inside Google Apps Script.</li>
+    <li><strong>Pro License Verification:</strong> If you choose to activate a Pro license key, only the license key string and product identifier are transmitted via HTTPS to Gumroad's license verification endpoint (<code>https://api.gumroad.com/v2/licenses/verify</code>).</li>
+  </ul>
+
+  <h2>3. Data Storage</h2>
+  <p>Activation status (masked key and Pro status flag) is stored solely in your own Google Apps Script <code>UserProperties</code>. Temporary preview highlight restoration metadata is stored in <code>DocumentProperties</code> and deleted when highlights are cleared or duplicates are removed.</p>
+
+  <h2>4. Google API Services User Data Policy</h2>
+  <p>SheetDedupe Pro's use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>5. Contact</h2>
+  <p>For privacy questions or support, contact: <code>support@opscalc.pages.dev</code></p>
+</body>
+</html>
