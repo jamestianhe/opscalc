@@ -4,9 +4,6 @@ A fast, zero-dependency, 100% static web hub containing four high-intent B2B cal
 
 ## Included Calculators
 
-1. **Manufacturing OEE, Six Sigma PPM & COPQ Calculator** (`calculators/oee-copq-calculator.html`)
-   - Computes Availability, Performance, Quality, Overall OEE, gap to 85% World-Class OEE, Defect PPM, Sigma estimate, and annual scrap/rework savings.
-   - Funnels to: Manufacturing Quality, OEE & COPQ BI Starter Kit ($39) — `https://onehandmen.gumroad.com/l/ieckrt`
 2. **A/B Test Sample Size, MDE & CUPED Variance Reduction Calculator** (`calculators/ab-test-cuped-calculator.html`)
    - Computes sample size and test duration for conversion rate or continuous metrics, plus exact CUPED sample reduction and days saved from pre-experiment correlation (`rho`).
    - Funnels to: AI Agent Analytics Skill Pack ($29) — `https://onehandmen.gumroad.com/l/caskk`
