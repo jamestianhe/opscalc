@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Find and Fix SQL Join Fan-Out</title>
+  <meta name="description" content="Learn why a SQL join can duplicate rows and inflate totals. Check key uniqueness, compare row counts, and aggregate data before joining.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/find-sql-join-fan-out/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Find and Fix SQL Join Fan-Out">
+  <meta property="og:description" content="Learn why a SQL join can duplicate rows and inflate totals. Check key uniqueness, compare row counts, and aggregate data before joining.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/find-sql-join-fan-out/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Find and Fix SQL Join Fan-Out",
+      "description": "Learn why a SQL join can duplicate rows and inflate totals. Check key uniqueness, compare row counts, and aggregate data before joining.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/find-sql-join-fan-out/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Analytics AI Agent Skills",
+          "item": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "SQL join fan-out",
+          "item": "https://jamestianhe.github.io/opscalc/guides/find-sql-join-fan-out/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/#software",
+      "name": "Analytics AI Agent Skills",
+      "description": "Six reusable skills for Cursor, Claude Code, and Codex covering SQL audits, A/B test diagnostics, dataset profiling, KPI analysis, and dbt reviews.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cursor, Claude Code, OpenAI Codex",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "One-time purchase",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://onehandmen.gumroad.com/l/caskk"
+        }
+      ],
+      "sameAs": "https://onehandmen.gumroad.com/l/caskk"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to find and fix SQL join fan-out",
+      "description": "Learn why a SQL join can duplicate rows and inflate totals. Check key uniqueness, compare row counts, and aggregate data before joining.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/find-sql-join-fan-out/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is every many-to-many join an error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some analyses intentionally examine combinations. It becomes an error when the expanded rows are aggregated as though each row still represented the original entity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will DISTINCT fix duplicated totals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not reliably. Two legitimate records can have identical values. Aggregate each source to the required level instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which databases support these queries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The examples use common SQL features. The second query uses a common table expression, supported by DuckDB, PostgreSQL, BigQuery, Snowflake, and other modern databases."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></li><li><span aria-current="page">SQL join fan-out</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to find and fix SQL join fan-out</h1>
+      <p class="lead">Join fan-out happens when one row matches several rows in another table. The resulting duplicates can silently inflate sums and counts.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></p><article><h2>See how the totals change</h2>
+<p>Suppose an orders table contains one order worth 100, and a payments table contains two payments for that order. Another table contains three shipments. Joining the order to both tables can produce six rows, and summing the order amount would greatly overstate revenue.</p>
+<h2>Check whether the key is unique</h2>
+<pre><code>SELECT order_id, COUNT(*) AS matches
+FROM payments
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;</code></pre>
+<p>If the query returns rows, <code>order_id</code> is not unique in <code>payments</code>. That may be expected, but you need to account for it.</p>
+<h2>Compare counts before and after joining</h2>
+<pre><code>SELECT COUNT(*) AS joined_rows,
+       COUNT(DISTINCT o.order_id) AS distinct_orders
+FROM orders AS o
+LEFT JOIN payments AS p
+  ON p.order_id = o.order_id;</code></pre>
+<p>A difference between these counts means the join expanded some orders.</p>
+<h2>Aggregate to the same grain first</h2>
+<pre><code>WITH payment_totals AS (
+  SELECT order_id, SUM(payment_amount) AS paid
+  FROM payments
+  GROUP BY order_id
+)
+SELECT o.order_id, o.amount, COALESCE(p.paid, 0) AS paid
+FROM orders AS o
+LEFT JOIN payment_totals AS p
+  ON p.order_id = o.order_id;</code></pre>
+<p>Define what one row represents before writing the query. Avoid using <code>SELECT DISTINCT</code> as a general fix: it can hide the symptom or remove legitimate repeated values.</p>
+<p>You can run these checks locally with <a href="/opscalc/tools/localduck/">LocalDuck</a>. To have an AI coding agent follow a consistent review process, see <a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a>.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Is every many-to-many join an error?</h3><p>No. Some analyses intentionally examine combinations. It becomes an error when the expanded rows are aggregated as though each row still represented the original entity.</p><h3>Will DISTINCT fix duplicated totals?</h3><p>Not reliably. Two legitimate records can have identical values. Aggregate each source to the required level instead.</p><h3>Which databases support these queries?</h3><p>The examples use common SQL features. The second query uses a common table expression, supported by DuckDB, PostgreSQL, BigQuery, Snowflake, and other modern databases.</p></section><section><h2>Use Analytics AI Agent Skills for this task</h2><div class="cta"><div><a class="btn" href="https://onehandmen.gumroad.com/l/caskk">View and Buy on Gumroad</a></div><p>$29 one-time download on Gumroad.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills: features and pricing</a></li><li><a href="/opscalc/guides/analyze-why-a-kpi-dropped/">How to analyze why a KPI dropped</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Monitor Competitor Pricing Pages with n8n</title>
+  <meta name="description" content="Set up scheduled competitor pricing checks in n8n, ignore irrelevant page changes, and send only meaningful price or plan changes for review.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/monitor-competitor-pricing-pages-n8n/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Monitor Competitor Pricing Pages with n8n">
+  <meta property="og:description" content="Set up scheduled competitor pricing checks in n8n, ignore irrelevant page changes, and send only meaningful price or plan changes for review.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/monitor-competitor-pricing-pages-n8n/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Monitor Competitor Pricing Pages with n8n",
+      "description": "Set up scheduled competitor pricing checks in n8n, ignore irrelevant page changes, and send only meaningful price or plan changes for review.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/monitor-competitor-pricing-pages-n8n/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "n8n Operations & Finance Workflows",
+          "item": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Pricing page monitoring",
+          "item": "https://jamestianhe.github.io/opscalc/guides/monitor-competitor-pricing-pages-n8n/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/#software",
+      "name": "n8n Operations & Finance Workflows",
+      "description": "Five importable n8n workflows for invoice extraction, lead routing, support ticket drafts, competitor price monitoring, and monthly audit evidence.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n Cloud, self-hosted n8n",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "One-time purchase",
+          "price": "39",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://onehandmen.gumroad.com/l/bpkle"
+        }
+      ],
+      "sameAs": "https://onehandmen.gumroad.com/l/bpkle"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to monitor competitor pricing pages with n8n",
+      "description": "Set up scheduled competitor pricing checks in n8n, ignore irrelevant page changes, and send only meaningful price or plan changes for review.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/monitor-competitor-pricing-pages-n8n/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often does the included pricing workflow run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The included blueprint is scheduled to run on weekdays. You can adjust the schedule in n8n."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it send an alert when nothing changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The workflow requests a change summary only when its comparison detects a pricing-content change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can every pricing page be monitored this way?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some pages require login, render content dynamically, or restrict automated access. Test each page during setup."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows</a></li><li><span aria-current="page">Pricing page monitoring</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to monitor competitor pricing pages with n8n</h1>
+      <p class="lead">A scheduled n8n workflow can fetch public pricing pages, compare them with a saved version, and notify you when the relevant content changes.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows</a></p><article><h2>Choose pages and a schedule</h2>
+<p>List the public pricing pages you want to watch in a spreadsheet. Include the page URL, a label, and the last saved content hash. Run checks on a schedule that matches how quickly you need to respond, such as once each weekday.</p>
+<h2>Reduce noisy alerts</h2>
+<p>Webpages change for many reasons unrelated to pricing, including timestamps, tracking scripts, and rotating testimonials.</p>
+<ol><li>Remove navigation, scripts, and other irrelevant markup.</li><li>Keep the section containing plan names, prices, and limits.</li><li>Calculate a hash of the remaining content.</li><li>Compare it with the previous hash and summarize the difference only if it changed.</li></ol>
+<p>A hash tells you that content changed; it does not explain the change. Retain the previous relevant content if you need a detailed before-and-after comparison.</p>
+<h2>Use the included workflow</h2>
+<p>The <a href="/opscalc/tools/n8n-operations-workflows/">n8n workflow bundle</a> contains a pricing monitor that runs on weekdays, removes page noise, compares content hashes with a watchlist in Google Sheets, and requests an AI summary only when pricing changes.</p>
+<h2>Handle failures</h2>
+<p>Treat an unsuccessful request, blocked page, or empty response as a monitoring failure, not as a price change. Keep the previous saved value and retry later. Pages that render prices entirely with JavaScript may require a different fetching method.</p>
+<h2>Review before acting</h2>
+<p>AI summaries can misread annual versus monthly billing or promotional terms. Open the source page to confirm a change before updating your own pricing. Follow each website&#x27;s terms and avoid overly frequent requests.</p><section class="faq"><h2>Frequently asked questions</h2><h3>How often does the included pricing workflow run?</h3><p>The included blueprint is scheduled to run on weekdays. You can adjust the schedule in n8n.</p><h3>Does it send an alert when nothing changes?</h3><p>The workflow requests a change summary only when its comparison detects a pricing-content change.</p><h3>Can every pricing page be monitored this way?</h3><p>No. Some pages require login, render content dynamically, or restrict automated access. Test each page during setup.</p></section><section><h2>Use n8n Operations &amp; Finance Workflows for this task</h2><div class="cta"><div><a class="btn" href="https://onehandmen.gumroad.com/l/bpkle">View and Buy on Gumroad</a></div><p>$39 one-time download on Gumroad.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows: features and pricing</a></li><li><a href="/opscalc/guides/n8n-extract-invoices-to-google-sheets/">How to extract invoice data to Google Sheets with n8n</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

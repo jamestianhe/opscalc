@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Combine Paginated Web Tables into One File</title>
+  <meta name="description" content="Collect a table that spans several web pages into one CSV or Excel file. Follow a page-by-page workflow and check for repeated headers and missing rows.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/combine-paginated-web-tables/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Combine Paginated Web Tables into One File">
+  <meta property="og:description" content="Collect a table that spans several web pages into one CSV or Excel file. Follow a page-by-page workflow and check for repeated headers and missing rows.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/combine-paginated-web-tables/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Combine Paginated Web Tables into One File",
+      "description": "Collect a table that spans several web pages into one CSV or Excel file. Follow a page-by-page workflow and check for repeated headers and missing rows.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/combine-paginated-web-tables/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GridSheet",
+          "item": "https://jamestianhe.github.io/opscalc/tools/gridsheet/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Paginated tables",
+          "item": "https://jamestianhe.github.io/opscalc/guides/combine-paginated-web-tables/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/gridsheet/#software",
+      "name": "GridSheet",
+      "description": "Export HTML and ARIA web tables to CSV for free in Chrome. GridSheet Pro adds Excel, Markdown, and JSON exports for a one-time $12 payment.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/gridsheet/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Google Chrome",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "12",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd"
+        }
+      ],
+      "sameAs": "https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to combine paginated web tables into one file",
+      "description": "Collect a table that spans several web pages into one CSV or Excel file. Follow a page-by-page workflow and check for repeated headers and missing rows.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/combine-paginated-web-tables/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/gridsheet/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does GridSheet automatically scrape every page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Multi-page append mode stores the tables you add. You open each results page and append its table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is multi-page export included in the free version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Multi-page append mode is included in GridSheet Pro for $12 as a one-time purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are appended rows stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The append session is stored locally in Chrome storage on your device until you clear it."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/gridsheet/">GridSheet</a></li><li><span aria-current="page">Paginated tables</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to combine paginated web tables into one file</h1>
+      <p class="lead">When a website splits results across pages, an export of the current page only contains part of the list. GridSheet Pro lets you append tables from successive pages and export them together.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/gridsheet/">GridSheet</a></p><article><h2>Before you start</h2>
+<p>Look for a download option on the website itself. A full-data download avoids visiting every page. If there is none, note the total number of results shown by the site, if available, and make sure the table columns remain consistent across pages.</p>
+<h2>Collect the pages with GridSheet</h2>
+<ol><li>Open the first results page in Chrome and click the GridSheet icon.</li><li>Select the table and enable <strong>Append to session</strong>. This feature is part of GridSheet Pro ($12 one time).</li><li>Click <strong>+ Append Table</strong> to add the selected table to the session.</li><li>Move to the next results page, wait for its table to load, and append that table as well.</li><li>Repeat for the remaining pages, then export the combined data as CSV, Excel, JSON, or Markdown.</li><li>Use <strong>Clear</strong> to empty the session buffer when you are finished.</li></ol>
+<p>GridSheet does not automatically click through the website&#x27;s pagination. You navigate to each page yourself.</p>
+<h2>Verify the combined result</h2>
+<ul><li><strong>Compare row counts.</strong> Multiply full pages by the number of rows per page and add the final partial page.</li><li><strong>Look for repeated header rows.</strong> Some tables repeat column labels within the body.</li><li><strong>Check for overlap.</strong> If the underlying list changes while you collect it, a record can move between pages and appear twice.</li><li><strong>Keep headings consistent.</strong> Avoid mixing two tables whose columns have different meanings.</li></ul>
+<h2>If the site scrolls instead of using page numbers</h2>
+<p>Infinite-scroll pages and virtualized grids may keep only some rows in the document. Load the rows you need and preview each selection. If a row is no longer present in the page, a browser extension cannot extract it from that page.</p>
+<p>If your exported data ends up in Google Sheets, read <a href="/opscalc/guides/find-fuzzy-duplicates-google-sheets/">how to find near-duplicate rows</a>.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Does GridSheet automatically scrape every page?</h3><p>No. Multi-page append mode stores the tables you add. You open each results page and append its table.</p><h3>Is multi-page export included in the free version?</h3><p>No. Multi-page append mode is included in GridSheet Pro for $12 as a one-time purchase.</p><h3>Where are appended rows stored?</h3><p>The append session is stored locally in Chrome storage on your device until you clear it.</p></section><section><h2>Use GridSheet for this task</h2><div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $12 purchase, with no subscription.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/gridsheet/">GridSheet: features and pricing</a></li><li><a href="/opscalc/guides/export-webpage-table-to-excel/">How to export a website table to Excel</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Open a Parquet File in Chrome Without Uploading</title>
+  <meta name="description" content="View a local Parquet file, inspect its schema, run SQL, and convert selected rows to CSV in Chrome without uploading the file to a converter.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/open-parquet-file-without-uploading/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Open a Parquet File in Chrome Without Uploading">
+  <meta property="og:description" content="View a local Parquet file, inspect its schema, run SQL, and convert selected rows to CSV in Chrome without uploading the file to a converter.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/open-parquet-file-without-uploading/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Open a Parquet File in Chrome Without Uploading",
+      "description": "View a local Parquet file, inspect its schema, run SQL, and convert selected rows to CSV in Chrome without uploading the file to a converter.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/open-parquet-file-without-uploading/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LocalDuck",
+          "item": "https://jamestianhe.github.io/opscalc/tools/localduck/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Open Parquet files",
+          "item": "https://jamestianhe.github.io/opscalc/guides/open-parquet-file-without-uploading/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/localduck/#software",
+      "name": "LocalDuck",
+      "description": "Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/localduck/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Google Chrome",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "15",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+        }
+      ],
+      "sameAs": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to open a Parquet file without uploading it",
+      "description": "View a local Parquet file, inspect its schema, run SQL, and convert selected rows to CSV in Chrome without uploading the file to a converter.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/open-parquet-file-without-uploading/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/localduck/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Excel open a Parquet file directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard Excel does not open Parquet as a regular workbook by double-clicking. Convert the data to CSV or Excel first, or use a suitable data connector."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert Parquet to CSV for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LocalDuck Free can load a Parquet file and export query results to CSV within the free 50,000-row limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Parquet file uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. LocalDuck reads the file inside your browser."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/localduck/">LocalDuck</a></li><li><span aria-current="page">Open Parquet files</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to open a Parquet file without uploading it</h1>
+      <p class="lead">Parquet is a binary, column-oriented format, so a text editor cannot display it as a readable table. You can open it locally with an SQL tool such as LocalDuck or the DuckDB command line.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/localduck/">LocalDuck</a></p><article><h2>Open the file in LocalDuck</h2>
+<ol><li>Install LocalDuck in Chrome and open it from the toolbar.</li><li>Drag your <code>.parquet</code> file into the workbench.</li><li>Review the column names and types. Parquet stores its own schema, which is generally more reliable than inferring types from text.</li><li>Read a small sample before running a larger query.</li></ol>
+<p>For a file named <code>events.parquet</code>:</p>
+<pre><code>SELECT *
+FROM events
+LIMIT 20;</code></pre>
+<h2>Inspect the schema</h2>
+<pre><code>DESCRIBE events;
+
+SUMMARIZE events;</code></pre>
+<p>Run these statements separately if needed. <code>DESCRIBE</code> lists columns and types. <code>SUMMARIZE</code> provides a profile that helps you spot missing values and unexpected ranges.</p>
+<h2>Convert a selection to CSV</h2>
+<p>Select only the columns and rows you need, run the query, and export the result as CSV. Free exports support CSV, JSON, and Markdown. Exporting back to Parquet or to Excel requires LocalDuck Pro.</p>
+<h2>Alternatives</h2>
+<p>If you prefer the terminal, the open-source DuckDB command-line tool can read Parquet files directly with <code>SELECT * FROM &#x27;events.parquet&#x27; LIMIT 20;</code>. Python users can use libraries such as PyArrow. LocalDuck is a browser-based option for people who want to inspect a file without setting up a terminal environment.</p>
+<p>When converting Parquet to CSV, nested lists and structures may become text representations. Extract nested fields into separate columns if another application needs to read them individually.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Can Excel open a Parquet file directly?</h3><p>Standard Excel does not open Parquet as a regular workbook by double-clicking. Convert the data to CSV or Excel first, or use a suitable data connector.</p><h3>Can I convert Parquet to CSV for free?</h3><p>Yes. LocalDuck Free can load a Parquet file and export query results to CSV within the free 50,000-row limit.</p><h3>Is the Parquet file uploaded?</h3><p>No. LocalDuck reads the file inside your browser.</p></section><section><h2>Use LocalDuck for this task</h2><div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $15 purchase, with no subscription.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/localduck/">LocalDuck: features and pricing</a></li><li><a href="/opscalc/guides/join-csv-and-parquet-with-sql/">How to join CSV and Parquet files with SQL</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

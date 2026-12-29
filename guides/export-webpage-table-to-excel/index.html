@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export a Website Table to Excel in Chrome</title>
+  <meta name="description" content="Save a website table as an Excel file in Chrome, keep numbers usable in formulas, and fix common problems with currency values and leading zeros.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/export-webpage-table-to-excel/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Export a Website Table to Excel in Chrome">
+  <meta property="og:description" content="Save a website table as an Excel file in Chrome, keep numbers usable in formulas, and fix common problems with currency values and leading zeros.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/export-webpage-table-to-excel/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Export a Website Table to Excel in Chrome",
+      "description": "Save a website table as an Excel file in Chrome, keep numbers usable in formulas, and fix common problems with currency values and leading zeros.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/export-webpage-table-to-excel/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GridSheet",
+          "item": "https://jamestianhe.github.io/opscalc/tools/gridsheet/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Web tables to Excel",
+          "item": "https://jamestianhe.github.io/opscalc/guides/export-webpage-table-to-excel/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/gridsheet/#software",
+      "name": "GridSheet",
+      "description": "Export HTML and ARIA web tables to CSV for free in Chrome. GridSheet Pro adds Excel, Markdown, and JSON exports for a one-time $12 payment.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/gridsheet/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Google Chrome",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "12",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd"
+        }
+      ],
+      "sameAs": "https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to export a website table to Excel",
+      "description": "Save a website table as an Excel file in Chrome, keep numbers usable in formulas, and fix common problems with currency values and leading zeros.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/export-webpage-table-to-excel/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/gridsheet/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a free way to move a website table into Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Copy and paste the table, use GridSheet's free Copy TSV button, or export a free CSV of up to 50 rows and open that CSV in Excel. Direct Excel export is a GridSheet Pro feature."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are copied currency values not added by SUM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The values may have been stored as text because they contain currency symbols or other characters. Clean those characters and confirm that the spreadsheet recognizes the remaining values as numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I open the exported file in Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Google Sheets can import Excel and CSV files. You can also paste GridSheet's TSV output directly into a sheet."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/gridsheet/">GridSheet</a></li><li><span aria-current="page">Web tables to Excel</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to export a website table to Excel</h1>
+      <p class="lead">You can copy a web table into Excel, download a CSV, or create a native .xlsx file. The best choice depends on how often you need the data and how much cleanup it requires.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/gridsheet/">GridSheet</a></p><article><h2>Option 1: Copy and paste for a small table</h2>
+<p>Select the table on the webpage, copy it, and paste it into Excel or Google Sheets. GridSheet&#x27;s free <strong>Copy TSV</strong> button provides tab-separated text for the same purpose. Check that each value landed in the intended column before saving.</p>
+<h2>Option 2: Create an Excel workbook with GridSheet</h2>
+<ol><li>Open the page with your table and click GridSheet in the Chrome toolbar.</li><li>Select the detected table and review its preview.</li><li>Choose Excel export. Native .xlsx export requires GridSheet Pro, a one-time $12 purchase.</li><li>Open the downloaded workbook and compare a few rows with the original page.</li></ol>
+<p>The workbook has bold, frozen header cells and stores numbers as numeric values, so you can sum or chart them without converting text first.</p>
+<h2>Clean up currency and negative numbers</h2>
+<p>Web tables often display amounts such as <code>$1,250.00</code> or <code>(320.00)</code>. Spreadsheets may treat those displayed strings as text. GridSheet Pro can remove dollar, euro, and pound symbols, thousands separators, and stray line breaks, and it reads accounting parentheses as negative numbers.</p>
+<p>Review the cleaned values if your source mixes currencies or uses a decimal comma. Removing a currency symbol also removes the visual indication of which currency an amount represents.</p>
+<h2>Check identifiers before doing calculations</h2>
+<p>Product codes, ZIP codes, and account numbers can begin with zeros. Decide which columns are identifiers rather than quantities. If preserving an identifier exactly matters, compare the saved file with the source and keep a CSV or JSON copy for reference.</p>
+<h2>Analyze the exported data further</h2>
+<p>If you want to filter or aggregate a larger export, download CSV and open it in <a href="/opscalc/tools/localduck/">LocalDuck</a>, which runs SQL queries on local files. To combine several pages first, read <a href="/opscalc/guides/combine-paginated-web-tables/">how to combine paginated web tables</a>.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Is there a free way to move a website table into Excel?</h3><p>Yes. Copy and paste the table, use GridSheet&#x27;s free Copy TSV button, or export a free CSV of up to 50 rows and open that CSV in Excel. Direct Excel export is a GridSheet Pro feature.</p><h3>Why are copied currency values not added by SUM?</h3><p>The values may have been stored as text because they contain currency symbols or other characters. Clean those characters and confirm that the spreadsheet recognizes the remaining values as numbers.</p><h3>Can I open the exported file in Google Sheets?</h3><p>Yes. Google Sheets can import Excel and CSV files. You can also paste GridSheet&#x27;s TSV output directly into a sheet.</p></section><section><h2>Use GridSheet for this task</h2><div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/bnceghkckahnkgndediecilecfilomdd">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $12 purchase, with no subscription.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/gridsheet/">GridSheet: features and pricing</a></li><li><a href="/opscalc/guides/combine-paginated-web-tables/">How to combine paginated web tables into one file</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

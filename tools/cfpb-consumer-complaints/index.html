@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFPB Consumer Complaints Data API &amp; Export</title>
+  <meta name="description" content="Export CFPB consumer complaints by company, product, state, and date, or summarize complaint patterns for financial institutions using Apify.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CFPB Consumer Complaints Data API &amp; Export">
+  <meta property="og:description" content="Export CFPB consumer complaints by company, product, state, and date, or summarize complaint patterns for financial institutions using Apify.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "CFPB Consumer Complaints Data API & Export",
+      "description": "Export CFPB consumer complaints by company, product, state, and date, or summarize complaint patterns for financial institutions using Apify.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CFPB Consumer Complaints Data",
+          "item": "https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/#software",
+      "name": "CFPB Consumer Complaints Data",
+      "description": "Export CFPB consumer complaints by company, product, state, and date, or summarize complaint patterns for financial institutions using Apify.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/cfpb-consumer-complaints/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Apify",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starting price per complaint record",
+          "price": "0.0025",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/clinky_screw/cfpb-consumer-complaints-intelligence"
+        }
+      ],
+      "sameAs": "https://apify.com/clinky_screw/cfpb-consumer-complaints-intelligence"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I download CFPB complaints directly for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The CFPB provides free public search and download options. This actor adds normalized output, company matching, and summaries for automated workflows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many complaints can one run return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The actor supports up to 5,000 complaint records per run. The default is 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does every complaint include a written narrative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many complaints do not have a published narrative. Set hasNarrativeOnly to retrieve only records flagged as having one."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><span aria-current="page">CFPB Consumer Complaints Data</span></li></ol></nav>
+    <header class="intro">
+      <h1>Export and summarize CFPB consumer complaints</h1>
+      <p class="lead">This Apify actor retrieves public records from the Consumer Financial Protection Bureau&#x27;s Consumer Complaint Database and returns structured complaint data or company summaries.</p>
+    </header>
+<div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/cfpb-consumer-complaints-intelligence">Open on Apify</a></div><p>Usage-based pricing: $0.0025 per complaint record on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div><article><h2>Two ways to analyze complaints</h2>
+<p><strong>Complaint records</strong> mode returns individual normalized complaints. Filter by company, keyword, product, issue, state, date range, narrative availability, or timely response. A run can return up to 5,000 records.</p>
+<p><strong>Company summary</strong> mode aggregates complaints for each company. The summary includes complaint counts, frequency, leading products and issues, geographic concentration, untimely response rate, and monetary relief rate.</p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;mode&quot;: &quot;complaints&quot;,
+  &quot;company&quot;: &quot;Bank of America&quot;,
+  &quot;state&quot;: &quot;CA&quot;,
+  &quot;dateReceivedMin&quot;: &quot;2026-01-01&quot;,
+  &quot;maxResults&quot;: 50
+}</code></pre>
+<p>The actor matches familiar company names to the names used by the CFPB. You do not need a separate CFPB API key.</p>
+<p class="note">Consumer complaints are submitted by individuals and are not all verified findings. This independent tool is not affiliated with the CFPB.</p><section><h2>Pricing and included features</h2><p>On the Apify Free plan, the listed charge is <strong>$0.0025 per complaint record</strong>. Paid Apify plans have lower per-event rates. Actor start charges are $0.0001 per GB of allocated memory on the Free plan, with a minimum of one start event.</p>
+<p>Prices can change. Check the <a href="https://apify.com/clinky_screw/cfpb-consumer-complaints-intelligence">actor page on Apify</a> and set a spending limit before starting a large run.</p></section><section><h2>Guides for CFPB Consumer Complaints Data</h2><ul class="links"><li><a href="/opscalc/guides/analyze-cfpb-complaints-by-company/">How to analyze CFPB complaints by company</a></li></ul></section><section class="faq"><h2>Frequently asked questions</h2><h3>Can I download CFPB complaints directly for free?</h3><p>Yes. The CFPB provides free public search and download options. This actor adds normalized output, company matching, and summaries for automated workflows.</p><h3>How many complaints can one run return?</h3><p>The actor supports up to 5,000 complaint records per run. The default is 100.</p><h3>Does every complaint include a written narrative?</h3><p>No. Many complaints do not have a published narrative. Set hasNarrativeOnly to retrieve only records flagged as having one.</p></section><section><h2>Use CFPB Consumer Complaints Data</h2><div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/cfpb-consumer-complaints-intelligence">Open on Apify</a></div><p>Usage-based pricing: $0.0025 per complaint record on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div></section><section><h2>Related tools</h2><ul class="links"><li><a href="/opscalc/tools/sec-investment-adviser-lookup/">SEC Investment Adviser Lookup</a></li><li><a href="/opscalc/tools/cms-healthcare-data/">CMS Healthcare Provider Data</a></li><li><a href="/opscalc/tools/localduck/">LocalDuck</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

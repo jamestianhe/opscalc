@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Extract Invoice Data to Google Sheets with n8n</title>
+  <meta name="description" content="Plan an n8n invoice workflow that extracts structured fields, verifies totals, flags exceptions, and writes reviewed invoice data to Google Sheets.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/n8n-extract-invoices-to-google-sheets/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Extract Invoice Data to Google Sheets with n8n">
+  <meta property="og:description" content="Plan an n8n invoice workflow that extracts structured fields, verifies totals, flags exceptions, and writes reviewed invoice data to Google Sheets.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/n8n-extract-invoices-to-google-sheets/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Extract Invoice Data to Google Sheets with n8n",
+      "description": "Plan an n8n invoice workflow that extracts structured fields, verifies totals, flags exceptions, and writes reviewed invoice data to Google Sheets.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/n8n-extract-invoices-to-google-sheets/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "n8n Operations & Finance Workflows",
+          "item": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Invoice extraction",
+          "item": "https://jamestianhe.github.io/opscalc/guides/n8n-extract-invoices-to-google-sheets/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/#software",
+      "name": "n8n Operations & Finance Workflows",
+      "description": "Five importable n8n workflows for invoice extraction, lead routing, support ticket drafts, competitor price monitoring, and monthly audit evidence.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n Cloud, self-hosted n8n",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "One-time purchase",
+          "price": "39",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://onehandmen.gumroad.com/l/bpkle"
+        }
+      ],
+      "sameAs": "https://onehandmen.gumroad.com/l/bpkle"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to extract invoice data to Google Sheets with n8n",
+      "description": "Plan an n8n invoice workflow that extracts structured fields, verifies totals, flags exceptions, and writes reviewed invoice data to Google Sheets.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/n8n-extract-invoices-to-google-sheets/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/n8n-operations-workflows/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this template read scanned PDF invoices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The included workflow ingests invoice text or email webhooks. Scanned documents need OCR or another extraction step before submitting their text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should happen when extraction fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the invoice to a review queue with the original source reference. Avoid writing incomplete or inconsistent amounts into the ledger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need paid AI access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The blueprint uses an OpenAI-compatible LLM endpoint. Any charges depend on the provider and endpoint you configure."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows</a></li><li><span aria-current="page">Invoice extraction</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to extract invoice data to Google Sheets with n8n</h1>
+      <p class="lead">An invoice automation should extract the fields, validate the numbers, and send questionable invoices for review before writing them into a ledger.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows</a></p><article><h2>Define the ledger columns</h2>
+<p>Start with a consistent sheet: vendor, invoice number, invoice date, due date, currency, subtotal, tax, total, and source reference. Keep the vendor and invoice number together as a way to detect repeated submissions.</p>
+<h2>Build and test the workflow</h2>
+<ol><li>Receive invoice text or an email through a secured webhook.</li><li>Send the content to a language model and request a fixed JSON structure.</li><li>Check that required fields exist and dates can be parsed.</li><li>Recalculate line quantities multiplied by unit prices.</li><li>Compare the subtotal, tax, and total.</li><li>Write valid records to Google Sheets and send exceptions to a review channel.</li></ol>
+<h2>Example validation</h2>
+<p>If two line items are 3 units at 20 and 1 unit at 15, the subtotal should be 75. With a tax of 6, the total should be 81. Allow only a small, explicitly defined rounding difference. If the extracted values disagree, hold the invoice for review.</p>
+<h2>A ready-made starting point</h2>
+<p>The <a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows</a> bundle includes an invoice extractor for invoice text and email webhooks. It flags overdue invoices, amounts above an approval threshold, and calculation anomalies, then sends those exceptions to Slack.</p>
+<p>This blueprint expects invoice text or email content. If your source is a scanned PDF, plan a separate text extraction step.</p>
+<h2>Protect invoice data</h2>
+<p>Restrict webhook access, store credentials in n8n, and review your AI provider&#x27;s data-handling terms. Start with synthetic test invoices and keep human approval for payment decisions.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Does this template read scanned PDF invoices?</h3><p>The included workflow ingests invoice text or email webhooks. Scanned documents need OCR or another extraction step before submitting their text.</p><h3>What should happen when extraction fails?</h3><p>Send the invoice to a review queue with the original source reference. Avoid writing incomplete or inconsistent amounts into the ledger.</p><h3>Do I need paid AI access?</h3><p>The blueprint uses an OpenAI-compatible LLM endpoint. Any charges depend on the provider and endpoint you configure.</p></section><section><h2>Use n8n Operations &amp; Finance Workflows for this task</h2><div class="cta"><div><a class="btn" href="https://onehandmen.gumroad.com/l/bpkle">View and Buy on Gumroad</a></div><p>$39 one-time download on Gumroad.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/n8n-operations-workflows/">n8n Operations &amp; Finance Workflows: features and pricing</a></li><li><a href="/opscalc/guides/monitor-competitor-pricing-pages-n8n/">How to monitor competitor pricing pages with n8n</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Join CSV and Parquet Files with SQL Locally</title>
+  <meta name="description" content="Join a local CSV file to a Parquet file using DuckDB SQL. Check key types, find unmatched records, and avoid duplicated rows after the join.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/join-csv-and-parquet-with-sql/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Join CSV and Parquet Files with SQL Locally">
+  <meta property="og:description" content="Join a local CSV file to a Parquet file using DuckDB SQL. Check key types, find unmatched records, and avoid duplicated rows after the join.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/join-csv-and-parquet-with-sql/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Join CSV and Parquet Files with SQL Locally",
+      "description": "Join a local CSV file to a Parquet file using DuckDB SQL. Check key types, find unmatched records, and avoid duplicated rows after the join.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/join-csv-and-parquet-with-sql/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LocalDuck",
+          "item": "https://jamestianhe.github.io/opscalc/tools/localduck/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Join CSV and Parquet",
+          "item": "https://jamestianhe.github.io/opscalc/guides/join-csv-and-parquet-with-sql/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/localduck/#software",
+      "name": "LocalDuck",
+      "description": "Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/localduck/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Google Chrome",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "15",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+        }
+      ],
+      "sameAs": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to join CSV and Parquet files with SQL",
+      "description": "Join a local CSV file to a Parquet file using DuckDB SQL. Check key types, find unmatched records, and avoid duplicated rows after the join.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/join-csv-and-parquet-with-sql/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/localduck/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I join JSON files as well?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LocalDuck Pro supports loading multiple CSV, TSV, JSON, and Parquet files and joining them with DuckDB SQL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which export formats can save a joined result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LocalDuck exports CSV, JSON, and Markdown. Pro also exports Parquet and Excel files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my join return no rows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common causes are keys with different data types, extra whitespace, inconsistent capitalization, or values that genuinely do not overlap. Inspect both columns before changing the join."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/localduck/">LocalDuck</a></li><li><span aria-current="page">Join CSV and Parquet</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to join CSV and Parquet files with SQL</h1>
+      <p class="lead">DuckDB can query different file formats together. Load both files into the same LocalDuck workbench, then join them on a shared key.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/localduck/">LocalDuck</a></p><article><h2>Load both files</h2>
+<p>Open LocalDuck and add <code>orders.parquet</code> and <code>customers.csv</code>. Loading multiple files at the same time requires <a href="/opscalc/tools/localduck/">LocalDuck Pro</a> ($15 one time). The DuckDB command line is a free alternative if you are comfortable using a terminal.</p>
+<p>Start by inspecting both schemas:</p>
+<pre><code>DESCRIBE orders;
+DESCRIBE customers;</code></pre>
+<h2>Write the join</h2>
+<pre><code>SELECT o.order_id, o.amount, c.customer_id, c.region
+FROM orders AS o
+LEFT JOIN customers AS c
+  ON o.customer_id = c.customer_id;</code></pre>
+<p>A left join keeps every row from the left table, even when there is no matching customer. Use an inner join only when you want to discard unmatched orders.</p>
+<h2>Fix mismatched key types</h2>
+<p>A CSV column is sometimes inferred as text while the corresponding Parquet column is numeric. Compare the types first. If the customer identifier should be text, cast both sides consistently:</p>
+<pre><code>SELECT o.order_id, c.region
+FROM orders AS o
+LEFT JOIN customers AS c
+  ON CAST(o.customer_id AS VARCHAR) = CAST(c.customer_id AS VARCHAR);</code></pre>
+<p>Avoid converting identifiers with leading zeros into numbers, because those zeros would be lost.</p>
+<h2>Check the result</h2>
+<ul><li>Count the original orders and the joined rows. If <code>customers</code> has one row per customer, a left join should preserve the order count.</li><li>Find unmatched records by adding <code>WHERE c.customer_id IS NULL</code>.</li><li>Look for duplicate customer keys before aggregating amounts.</li></ul>
+<p>Read more about <a href="/opscalc/guides/find-sql-join-fan-out/">why SQL joins duplicate rows</a>.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Can I join JSON files as well?</h3><p>Yes. LocalDuck Pro supports loading multiple CSV, TSV, JSON, and Parquet files and joining them with DuckDB SQL.</p><h3>Which export formats can save a joined result?</h3><p>LocalDuck exports CSV, JSON, and Markdown. Pro also exports Parquet and Excel files.</p><h3>Why does my join return no rows?</h3><p>Common causes are keys with different data types, extra whitespace, inconsistent capitalization, or values that genuinely do not overlap. Inspect both columns before changing the join.</p></section><section><h2>Use LocalDuck for this task</h2><div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $15 purchase, with no subscription.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/localduck/">LocalDuck: features and pricing</a></li><li><a href="/opscalc/guides/open-parquet-file-without-uploading/">How to open a Parquet file without uploading it</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

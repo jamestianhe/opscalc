@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS Hospital &amp; Nursing Home Ratings Data API</title>
+  <meta name="description" content="Retrieve public CMS data for US hospitals, nursing homes, and home health agencies. Filter by location and rating or generate a regional summary.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CMS Hospital &amp; Nursing Home Ratings Data API">
+  <meta property="og:description" content="Retrieve public CMS data for US hospitals, nursing homes, and home health agencies. Filter by location and rating or generate a regional summary.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "CMS Hospital & Nursing Home Ratings Data API",
+      "description": "Retrieve public CMS data for US hospitals, nursing homes, and home health agencies. Filter by location and rating or generate a regional summary.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CMS Healthcare Provider Data",
+          "item": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/#software",
+      "name": "CMS Healthcare Provider Data",
+      "description": "Retrieve public CMS data for US hospitals, nursing homes, and home health agencies. Filter by location and rating or generate a regional summary.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Apify",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starting price per provider record",
+          "price": "0.003",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/clinky_screw/cms-healthcare-provider-quality"
+        }
+      ],
+      "sameAs": "https://apify.com/clinky_screw/cms-healthcare-provider-quality"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is CMS data available for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CMS publishes these datasets for free. The actor provides filtered, normalized records and summaries for automated use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to providers without a rating?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you set a minimum overall rating, providers without an overall rating are excluded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I search by ZIP code prefix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The ZIP code filter accepts a three-to-five-digit US ZIP code or prefix."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><span aria-current="page">CMS Healthcare Provider Data</span></li></ol></nav>
+    <header class="intro">
+      <h1>Get CMS hospital, nursing home, and home health data</h1>
+      <p class="lead">This Apify actor retrieves public provider information from the Centers for Medicare &amp; Medicaid Services Provider Data Catalog.</p>
+    </header>
+<div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/cms-healthcare-provider-quality">Open on Apify</a></div><p>Usage-based pricing: $0.003 per provider record on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div><article><h2>Supported datasets</h2>
+<ul><li><strong>Hospitals:</strong> overall ratings, hospital type, ownership, and emergency services</li><li><strong>Nursing homes:</strong> overall, inspection, staffing, and quality ratings, plus deficiencies, fines, and staffing information</li><li><strong>Home health agencies:</strong> quality ratings, ownership, and clinical services</li></ul>
+<h2>Search or summarize</h2>
+<p>Search mode returns individual provider records filtered by state, city, ZIP code, provider name, and minimum overall rating. Summary mode calculates rating distributions and ownership breakdowns, with additional summaries specific to each dataset.</p>
+<pre><code>{
+  &quot;mode&quot;: &quot;search_providers&quot;,
+  &quot;dataset&quot;: &quot;hospitals&quot;,
+  &quot;state&quot;: &quot;CA&quot;,
+  &quot;minOverallRating&quot;: 4,
+  &quot;maxResults&quot;: 50
+}</code></pre>
+<p class="note">This independent tool is not affiliated with CMS. Public ratings do not replace professional medical advice or a facility-specific review.</p><section><h2>Pricing and included features</h2><p>On the Apify Free plan, the listed charge is <strong>$0.003 per provider record</strong>. Paid Apify plans have lower per-event rates. Actor start charges are $0.0001 per GB of allocated memory on the Free plan, with a minimum of one start event.</p>
+<p>Prices can change. Check the <a href="https://apify.com/clinky_screw/cms-healthcare-provider-quality">actor page on Apify</a> and set a spending limit before starting a large run.</p></section><section><h2>Guides for CMS Healthcare Provider Data</h2><ul class="links"><li><a href="/opscalc/guides/compare-nursing-homes-by-state/">How to compare CMS nursing home data by state</a></li></ul></section><section class="faq"><h2>Frequently asked questions</h2><h3>Is CMS data available for free?</h3><p>Yes. CMS publishes these datasets for free. The actor provides filtered, normalized records and summaries for automated use.</p><h3>What happens to providers without a rating?</h3><p>When you set a minimum overall rating, providers without an overall rating are excluded.</p><h3>Can I search by ZIP code prefix?</h3><p>Yes. The ZIP code filter accepts a three-to-five-digit US ZIP code or prefix.</p></section><section><h2>Use CMS Healthcare Provider Data</h2><div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/cms-healthcare-provider-quality">Open on Apify</a></div><p>Usage-based pricing: $0.003 per provider record on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div></section><section><h2>Related tools</h2><ul class="links"><li><a href="/opscalc/tools/cfpb-consumer-complaints/">CFPB Consumer Complaints Data</a></li><li><a href="/opscalc/tools/sec-investment-adviser-lookup/">SEC Investment Adviser Lookup</a></li><li><a href="/opscalc/tools/gridsheet/">GridSheet</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

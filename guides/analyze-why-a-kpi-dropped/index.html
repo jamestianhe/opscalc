@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Analyze Why a KPI Dropped Using SQL</title>
+  <meta name="description" content="Investigate a sudden drop in a business metric by checking data completeness, breaking down segments, and separating changes in traffic mix from changes in rates.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/analyze-why-a-kpi-dropped/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Analyze Why a KPI Dropped Using SQL">
+  <meta property="og:description" content="Investigate a sudden drop in a business metric by checking data completeness, breaking down segments, and separating changes in traffic mix from changes in rates.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/analyze-why-a-kpi-dropped/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Analyze Why a KPI Dropped Using SQL",
+      "description": "Investigate a sudden drop in a business metric by checking data completeness, breaking down segments, and separating changes in traffic mix from changes in rates.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/analyze-why-a-kpi-dropped/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Analytics AI Agent Skills",
+          "item": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "KPI drop analysis",
+          "item": "https://jamestianhe.github.io/opscalc/guides/analyze-why-a-kpi-dropped/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/#software",
+      "name": "Analytics AI Agent Skills",
+      "description": "Six reusable skills for Cursor, Claude Code, and Codex covering SQL audits, A/B test diagnostics, dataset profiling, KPI analysis, and dbt reviews.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cursor, Claude Code, OpenAI Codex",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "One-time purchase",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://onehandmen.gumroad.com/l/caskk"
+        }
+      ],
+      "sameAs": "https://onehandmen.gumroad.com/l/caskk"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to analyze why a KPI dropped",
+      "description": "Investigate a sudden drop in a business metric by checking data completeness, breaking down segments, and separating changes in traffic mix from changes in rates.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/analyze-why-a-kpi-dropped/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/analytics-ai-agent-skills/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should I check first when a dashboard metric drops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check data freshness and completeness, followed by recent changes to tracking, queries, or metric definitions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why use NULLIF in the conversion query?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NULLIF returns null when the visitor count is zero, avoiding a division-by-zero error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI determine the actual cause of a KPI change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI can help structure the investigation, but its explanation should be checked against data and business context."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></li><li><span aria-current="page">KPI drop analysis</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to analyze why a KPI dropped</h1>
+      <p class="lead">When a metric drops, first confirm that the data is complete. Then break the metric into components to determine whether behavior changed or the composition of the population changed.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></p><article><h2>Rule out data problems</h2>
+<ul><li>Compare row counts and the latest timestamps for both periods.</li><li>Check for delayed pipelines, missing files, or duplicate loads.</li><li>Use equivalent time periods and the same time zone.</li><li>Confirm that the metric definition did not change.</li></ul>
+<h2>Break the metric into segments</h2>
+<pre><code>SELECT period,
+       channel,
+       SUM(conversions) AS conversions,
+       SUM(visitors) AS visitors,
+       1.0 * SUM(conversions) / NULLIF(SUM(visitors), 0) AS conversion_rate
+FROM campaign_summary
+GROUP BY period, channel
+ORDER BY channel, period;</code></pre>
+<h2>Separate mix effects from rate effects</h2>
+<p>An overall conversion rate can fall even if every channel&#x27;s conversion rate stays the same. This happens when traffic shifts toward channels that convert at a lower rate.</p>
+<p>Compare each segment&#x27;s share of total traffic and its conversion rate across the two periods. If only the shares changed, investigate acquisition or routing. If the rates changed, investigate the experience or measurement within those segments.</p>
+<h2>Record the conclusion</h2>
+<p>Write down the size of the change, the segments responsible, the checks you performed, and any remaining uncertainty. Avoid presenting a correlation as a confirmed cause.</p>
+<p>The <a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a> pack includes a KPI root-cause skill that decomposes metric changes into mix and rate effects, along with a template for writing a short decision memo.</p><section class="faq"><h2>Frequently asked questions</h2><h3>What should I check first when a dashboard metric drops?</h3><p>Check data freshness and completeness, followed by recent changes to tracking, queries, or metric definitions.</p><h3>Why use NULLIF in the conversion query?</h3><p>NULLIF returns null when the visitor count is zero, avoiding a division-by-zero error.</p><h3>Can AI determine the actual cause of a KPI change?</h3><p>AI can help structure the investigation, but its explanation should be checked against data and business context.</p></section><section><h2>Use Analytics AI Agent Skills for this task</h2><div class="cta"><div><a class="btn" href="https://onehandmen.gumroad.com/l/caskk">View and Buy on Gumroad</a></div><p>$29 one-time download on Gumroad.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills: features and pricing</a></li><li><a href="/opscalc/guides/find-sql-join-fan-out/">How to find and fix SQL join fan-out</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

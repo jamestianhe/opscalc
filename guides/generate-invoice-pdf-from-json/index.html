@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Generate an Invoice PDF from JSON</title>
+  <meta name="description" content="Create a downloadable invoice PDF from structured JSON data. Prepare invoice fields, check calculations, and review the generated document.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/generate-invoice-pdf-from-json/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Generate an Invoice PDF from JSON">
+  <meta property="og:description" content="Create a downloadable invoice PDF from structured JSON data. Prepare invoice fields, check calculations, and review the generated document.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/generate-invoice-pdf-from-json/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Generate an Invoice PDF from JSON",
+      "description": "Create a downloadable invoice PDF from structured JSON data. Prepare invoice fields, check calculations, and review the generated document.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/generate-invoice-pdf-from-json/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JSON to PDF Generator",
+          "item": "https://jamestianhe.github.io/opscalc/tools/typst-json-to-pdf/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Invoice PDF from JSON",
+          "item": "https://jamestianhe.github.io/opscalc/guides/generate-invoice-pdf-from-json/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/typst-json-to-pdf/#software",
+      "name": "JSON to PDF Generator",
+      "description": "Generate PDF documents from JSON using invoice, report, resume, proposal, receipt, certificate, table, and memo templates on Apify.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/typst-json-to-pdf/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Apify",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starting price per PDF document",
+          "price": "0.005",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/clinky_screw/typst-business-pdf-generator"
+        }
+      ],
+      "sameAs": "https://apify.com/clinky_screw/typst-business-pdf-generator"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to generate an invoice PDF from JSON",
+      "description": "Create a downloadable invoice PDF from structured JSON data. Prepare invoice fields, check calculations, and review the generated document.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/generate-invoice-pdf-from-json/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/typst-json-to-pdf/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I generate receipts with the same actor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A separate receipt template is available for paid-in-full payment confirmations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the document layout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Built-in templates support an accent color and page size, while raw Typst mode supports custom layouts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I send generated invoices automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test the workflow with sample data first. A human review step is useful until you have confirmed that the generated documents are correct."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/typst-json-to-pdf/">JSON to PDF Generator</a></li><li><span aria-current="page">Invoice PDF from JSON</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to generate an invoice PDF from JSON</h1>
+      <p class="lead">Generating invoices from JSON separates invoice data from document layout. Your application or automation supplies the fields, and a template produces a consistent file.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/typst-json-to-pdf/">JSON to PDF Generator</a></p><article><h2>Prepare the invoice data</h2>
+<p>Include a unique invoice number, issue date, due date, seller details, customer details, and line items. Verify that quantities and amounts are numeric before generating the document.</p>
+<h2>Example input</h2>
+<p>The following shortened example uses the invoice template in <a href="/opscalc/tools/typst-json-to-pdf/">JSON to PDF Generator</a>:</p>
+<pre><code>{
+  &quot;template&quot;: &quot;invoice&quot;,
+  &quot;outputFormat&quot;: &quot;pdf&quot;,
+  &quot;fileName&quot;: &quot;invoice-1042&quot;,
+  &quot;pageSize&quot;: &quot;us-letter&quot;,
+  &quot;accentColor&quot;: &quot;#1E3A8A&quot;,
+  &quot;data&quot;: {
+    &quot;invoiceNumber&quot;: &quot;INV-2026-1042&quot;,
+    &quot;issueDate&quot;: &quot;2026-12-27&quot;,
+    &quot;dueDate&quot;: &quot;2027-01-26&quot;,
+    &quot;currencySymbol&quot;: &quot;$&quot;,
+    &quot;company&quot;: {
+      &quot;name&quot;: &quot;Northstar Analytics LLC&quot;,
+      &quot;address&quot;: &quot;100 Example Street&quot;
+    },
+    &quot;billTo&quot;: {
+      &quot;name&quot;: &quot;Example Customer&quot;,
+      &quot;address&quot;: &quot;200 Example Avenue&quot;
+    },
+    &quot;items&quot;: [
+      {&quot;description&quot;: &quot;Data cleanup&quot;, &quot;quantity&quot;: 2, &quot;unitPrice&quot;: 150}
+    ],
+    &quot;taxRatePercent&quot;: 0,
+    &quot;discount&quot;: 0
+  }
+}</code></pre>
+<p>Adjust the invoice details to match your billing records.</p>
+<h2>Add generation to a workflow</h2>
+<p>An automation can collect approved billing data, call the actor, and pass the returned file to storage or an email draft. Keep invoice numbers stable across retries so a repeated run does not create two different invoices for the same transaction.</p>
+<h2>Review before delivery</h2>
+<p>Open the generated PDF and verify totals, billing addresses, dates, and page layout. Invoice requirements vary by jurisdiction; add any information your business is required to include.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Can I generate receipts with the same actor?</h3><p>Yes. A separate receipt template is available for paid-in-full payment confirmations.</p><h3>Can I change the document layout?</h3><p>Yes. Built-in templates support an accent color and page size, while raw Typst mode supports custom layouts.</p><h3>Should I send generated invoices automatically?</h3><p>Test the workflow with sample data first. A human review step is useful until you have confirmed that the generated documents are correct.</p></section><section><h2>Use JSON to PDF Generator for this task</h2><div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/typst-business-pdf-generator">Open on Apify</a></div><p>Usage-based pricing: $0.005 per PDF document on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/typst-json-to-pdf/">JSON to PDF Generator: features and pricing</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

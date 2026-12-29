@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Compare CMS Nursing Home Data by State</title>
+  <meta name="description" content="Compare nursing homes in a US state using CMS staffing, health inspection, deficiency, and ownership data, while accounting for missing ratings.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/compare-nursing-homes-by-state/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Compare CMS Nursing Home Data by State">
+  <meta property="og:description" content="Compare nursing homes in a US state using CMS staffing, health inspection, deficiency, and ownership data, while accounting for missing ratings.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/compare-nursing-homes-by-state/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Compare CMS Nursing Home Data by State",
+      "description": "Compare nursing homes in a US state using CMS staffing, health inspection, deficiency, and ownership data, while accounting for missing ratings.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/compare-nursing-homes-by-state/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CMS Healthcare Provider Data",
+          "item": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Compare nursing homes",
+          "item": "https://jamestianhe.github.io/opscalc/guides/compare-nursing-homes-by-state/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/#software",
+      "name": "CMS Healthcare Provider Data",
+      "description": "Retrieve public CMS data for US hospitals, nursing homes, and home health agencies. Filter by location and rating or generate a regional summary.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Apify",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starting price per provider record",
+          "price": "0.003",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/clinky_screw/cms-healthcare-provider-quality"
+        }
+      ],
+      "sameAs": "https://apify.com/clinky_screw/cms-healthcare-provider-quality"
+    },
+    {
+      "@type": "Article",
+      "headline": "How to compare CMS nursing home data by state",
+      "description": "Compare nursing homes in a US state using CMS staffing, health inspection, deficiency, and ownership data, while accounting for missing ratings.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/compare-nursing-homes-by-state/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/cms-healthcare-data/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which CMS datasets does this actor support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It supports Hospital General Information, Nursing Home Provider Information, and Home Health Agencies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the summary include every facility in a state?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the matched count and analyzed sample size in the output. Set an appropriate maximum and review whether the analyzed sample covers the intended population."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are CMS ratings real-time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CMS publishes and refreshes provider datasets periodically, and reported measures can refer to earlier periods."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/cms-healthcare-data/">CMS Healthcare Provider Data</a></li><li><span aria-current="page">Compare nursing homes</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to compare CMS nursing home data by state</h1>
+      <p class="lead">CMS publishes several nursing home measures that are more informative when reviewed together. Overall stars are a starting point for a closer comparison.</p>
+    </header>
+<p class="pointer">Tool used in this guide: <a href="/opscalc/tools/cms-healthcare-data/">CMS Healthcare Provider Data</a></p><article><h2>Select a geographic area</h2>
+<p>Start with a state, then narrow to a city or ZIP code if the facilities need to be accessible to a particular community. Use the same dataset and filters for every comparison.</p>
+<pre><code>{
+  &quot;mode&quot;: &quot;search_providers&quot;,
+  &quot;dataset&quot;: &quot;nursing_homes&quot;,
+  &quot;state&quot;: &quot;CA&quot;,
+  &quot;city&quot;: &quot;Fremont&quot;,
+  &quot;maxResults&quot;: 50
+}</code></pre>
+<h2>Review multiple measures</h2>
+<ul><li>Overall star rating</li><li>Health inspection rating</li><li>Staffing rating and staff turnover</li><li>Quality measure rating</li><li>Health deficiencies, infection control citations, and fines</li></ul>
+<p>A single overall rating can hide differences among these measures. Keep unrated facilities visible in an initial review rather than assuming they have the lowest quality.</p>
+<h2>Summarize a regional market</h2>
+<p>Set the actor mode to <code>compliance_summary</code> to obtain rating distributions, ownership breakdowns, and nursing home compliance totals. The summary distinguishes the number of matched providers from the sample analyzed, so check both counts before drawing conclusions.</p>
+<h2>Verify important findings</h2>
+<p>Confirm individual facilities on <a href="https://www.medicare.gov/care-compare/">Medicare Care Compare</a> and note the date of your download. CMS data is updated periodically. For personal care decisions, combine published data with current information and, where possible, a visit.</p>
+<p>Use <a href="/opscalc/tools/cms-healthcare-data/">CMS Healthcare Provider Data</a> to retrieve the records, or download the source datasets directly from CMS.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Which CMS datasets does this actor support?</h3><p>It supports Hospital General Information, Nursing Home Provider Information, and Home Health Agencies.</p><h3>Can the summary include every facility in a state?</h3><p>Check the matched count and analyzed sample size in the output. Set an appropriate maximum and review whether the analyzed sample covers the intended population.</p><h3>Are CMS ratings real-time?</h3><p>No. CMS publishes and refreshes provider datasets periodically, and reported measures can refer to earlier periods.</p></section><section><h2>Use CMS Healthcare Provider Data for this task</h2><div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/cms-healthcare-provider-quality">Open on Apify</a></div><p>Usage-based pricing: $0.003 per provider record on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/cms-healthcare-data/">CMS Healthcare Provider Data: features and pricing</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

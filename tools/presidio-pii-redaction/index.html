@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PII Redaction API for LLM Prompts and Documents</title>
+  <meta name="description" content="Detect and redact personal information and API secrets from text using a hosted Microsoft Presidio actor. Analyze text or process documents in batches.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PII Redaction API for LLM Prompts and Documents">
+  <meta property="og:description" content="Detect and redact personal information and API secrets from text using a hosted Microsoft Presidio actor. Analyze text or process documents in batches.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "PII Redaction API for LLM Prompts and Documents",
+      "description": "Detect and redact personal information and API secrets from text using a hosted Microsoft Presidio actor. Analyze text or process documents in batches.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Presidio PII Redaction",
+          "item": "https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/#software",
+      "name": "Presidio PII Redaction",
+      "description": "Detect and redact personal information and API secrets from text using a hosted Microsoft Presidio actor. Analyze text or process documents in batches.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/presidio-pii-redaction/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Apify",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starting price per document",
+          "price": "0.0025",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apify.com/clinky_screw/presidio-llm-privacy-guard"
+        }
+      ],
+      "sameAs": "https://apify.com/clinky_screw/presidio-llm-privacy-guard"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this actor run locally?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This actor runs on Apify. The underlying Microsoft Presidio project can also be deployed separately if you need local processing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which language does detection support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The actor bundles an English-language model. Do not assume equivalent detection for other languages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I scan without changing the text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Analyze mode returns structured findings and a risk assessment."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><span aria-current="page">Presidio PII Redaction</span></li></ol></nav>
+    <header class="intro">
+      <h1>PII redaction API for LLM prompts and documents</h1>
+      <p class="lead">Presidio PII Redaction detects personal information and credentials in text and returns either findings or a redacted version. It runs on Apify and uses Microsoft Presidio.</p>
+    </header>
+<div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/presidio-llm-privacy-guard">Open on Apify</a></div><p>Usage-based pricing: $0.0025 per document on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div><article><h2>Detect or redact</h2>
+<p>Use <code>analyze</code> mode to inspect findings without requesting redacted output. Use <code>redact</code> mode to return changed text. Submit a single <code>text</code> value or a batch of <code>documents</code>.</p>
+<p>Detected categories include names, email addresses, phone numbers, payment card numbers, US Social Security numbers, IP addresses, and bank identifiers. Custom recognizers also look for common API keys and access tokens.</p>
+<h2>Choose a redaction style</h2>
+<ul><li><code>replace</code>: replace each value with its entity type</li><li><code>mask</code>: hide characters with a mask</li><li><code>hash</code>: replace values with a SHA-256 hash</li><li><code>reversible_placeholders</code>: use consistent numbered placeholders</li></ul>
+<pre><code>{
+  &quot;mode&quot;: &quot;redact&quot;,
+  &quot;anonymizationMode&quot;: &quot;mask&quot;,
+  &quot;text&quot;: &quot;Contact Jane Doe at jane@example.com.&quot;
+}</code></pre>
+<p class="note">This actor processes text in the Apify cloud. If your data cannot be sent to a cloud service, use an approved local deployment instead. Automated detection does not guarantee that every sensitive value is found.</p><section><h2>Pricing and included features</h2><p>On the Apify Free plan, the listed charge is <strong>$0.0025 per document</strong>. Paid Apify plans have lower per-event rates. Actor start charges are $0.0001 per GB of allocated memory on the Free plan, with a minimum of one start event.</p>
+<p>Prices can change. Check the <a href="https://apify.com/clinky_screw/presidio-llm-privacy-guard">actor page on Apify</a> and set a spending limit before starting a large run.</p></section><section><h2>Guides for Presidio PII Redaction</h2><ul class="links"><li><a href="/opscalc/guides/redact-pii-before-sending-to-llm/">How to redact personal information before sending it to an LLM</a></li></ul></section><section class="faq"><h2>Frequently asked questions</h2><h3>Does this actor run locally?</h3><p>No. This actor runs on Apify. The underlying Microsoft Presidio project can also be deployed separately if you need local processing.</p><h3>Which language does detection support?</h3><p>The actor bundles an English-language model. Do not assume equivalent detection for other languages.</p><h3>Can I scan without changing the text?</h3><p>Yes. Analyze mode returns structured findings and a risk assessment.</p></section><section><h2>Use Presidio PII Redaction</h2><div class="cta"><div><a class="btn" href="https://apify.com/clinky_screw/presidio-llm-privacy-guard">Open on Apify</a></div><p>Usage-based pricing: $0.0025 per document on the Apify Free plan, plus actor start charges. <a href="https://apify.com/clinky_screw">See all actors by clinky_screw on Apify</a>.</p></div></section><section><h2>Related tools</h2><ul class="links"><li><a href="/opscalc/tools/veilblur/">VeilBlur</a></li><li><a href="/opscalc/tools/typst-json-to-pdf/">JSON to PDF Generator</a></li><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

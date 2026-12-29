@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalDuck: Query CSV with SQL Offline in Chrome</title>
+  <meta name="description" content="Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/tools/localduck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LocalDuck: Query CSV with SQL Offline in Chrome">
+  <meta property="og:description" content="Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/tools/localduck/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "LocalDuck: Query CSV with SQL Offline in Chrome",
+      "description": "Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/localduck/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LocalDuck",
+          "item": "https://jamestianhe.github.io/opscalc/tools/localduck/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/localduck/#software",
+      "name": "LocalDuck",
+      "description": "Run DuckDB SQL queries on local CSV, TSV, JSON, and Parquet files in Chrome without uploading them. Profile columns and export results offline.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/localduck/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Google Chrome",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "15",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+        }
+      ],
+      "sameAs": "https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does LocalDuck work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LocalDuck bundles DuckDB-WASM in the extension, so local files can be queried offline after installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I open two files at once for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The free tier keeps one active table. Remove it to load a different file, or use Pro to load and join multiple files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does LocalDuck read my browsing history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It does not request website host permissions and does not read browsing history or webpages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can LocalDuck open Excel files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LocalDuck currently loads CSV, TSV, JSON, and Parquet files. Save an Excel worksheet as CSV first if you want to query it. Excel is available as a Pro export format."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><span aria-current="page">LocalDuck</span></li></ol></nav>
+    <header class="intro">
+      <h1>Query CSV files with SQL in your browser</h1>
+      <p class="lead">LocalDuck opens a DuckDB SQL workbench in a Chrome tab. Drop in a local file, inspect its columns, and run queries without sending the file to a server.</p>
+    </header>
+<div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $15 purchase, with no subscription.</p></div><article><h2>Run your first query</h2>
+<ol><li>Install LocalDuck and click its toolbar icon to open the workbench.</li><li>Drag a <code>.csv</code>, <code>.tsv</code>, <code>.json</code>, or <code>.parquet</code> file into the workbench.</li><li>Check the table name and inferred column types shown by LocalDuck.</li><li>Run one of the presets, or write your own SQL.</li><li>Sort or filter the results and export what you need.</li></ol>
+<p>For example, a file named <code>orders.csv</code> becomes the <code>orders</code> table:</p>
+<pre><code>SELECT region, COUNT(*) AS order_count, SUM(amount) AS total
+FROM orders
+GROUP BY region
+ORDER BY total DESC;</code></pre>
+<p>This example assumes the file has <code>region</code> and numeric <code>amount</code> columns. Use <code>SUMMARIZE orders</code> to inspect the dataset before writing calculations.</p>
+<h2>Check the imported data</h2>
+<p>LocalDuck profiles inferred types, null percentages, approximate distinct counts, and minimum and maximum values. CSV loading skips rows that the CSV reader reports as errors, so compare the loaded row count with the source if the file may contain malformed records.</p>
+<h2>Local processing and practical limits</h2>
+<p>The extension requests only the Chrome storage permission and does not need access to websites. Queries run on your own device, so capacity depends on available memory. Pro removes the 50,000-row limit, but it cannot remove the memory limits of your computer.</p><section><h2>Pricing and included features</h2><h3>Free</h3>
+<ul><li>One active CSV, TSV, JSON, or Parquet file, up to 50,000 rows</li><li>DuckDB SQL, schema profiling, sorting, and quick search</li><li>Export to CSV, JSON, or GitHub-flavored Markdown</li></ul>
+<h3>Pro: $15 one time</h3>
+<ul><li>No 50,000-row cap</li><li>Multiple files loaded together, with SQL joins</li><li>Parquet and Excel (.xlsx) export</li><li>Saved SQL snippets stored locally</li></ul></section><section><h2>Guides for LocalDuck</h2><ul class="links"><li><a href="/opscalc/guides/open-parquet-file-without-uploading/">How to open a Parquet file without uploading it</a></li><li><a href="/opscalc/guides/join-csv-and-parquet-with-sql/">How to join CSV and Parquet files with SQL</a></li></ul></section><section class="faq"><h2>Frequently asked questions</h2><h3>Does LocalDuck work offline?</h3><p>Yes. LocalDuck bundles DuckDB-WASM in the extension, so local files can be queried offline after installation.</p><h3>Can I open two files at once for free?</h3><p>No. The free tier keeps one active table. Remove it to load a different file, or use Pro to load and join multiple files.</p><h3>Does LocalDuck read my browsing history?</h3><p>No. It does not request website host permissions and does not read browsing history or webpages.</p><h3>Can LocalDuck open Excel files?</h3><p>LocalDuck currently loads CSV, TSV, JSON, and Parquet files. Save an Excel worksheet as CSV first if you want to query it. Excel is available as a Pro export format.</p></section><section><h2>Use LocalDuck</h2><div class="cta"><div><a class="btn" href="https://chromewebstore.google.com/detail/nepeljkjcdmbclcjhkbkinpbeipljdmh">Add to Chrome</a></div><p>Free tier available. Pro is a one-time $15 purchase, with no subscription.</p></div><p class="small"><a href="/opscalc/privacy/localduck.html">LocalDuck privacy policy</a></p></section><section><h2>Related tools</h2><ul class="links"><li><a href="/opscalc/tools/gridsheet/">GridSheet</a></li><li><a href="/opscalc/tools/analytics-ai-agent-skills/">Analytics AI Agent Skills</a></li><li><a href="/opscalc/tools/sheetdedupe-pro/">SheetDedupe Pro</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>

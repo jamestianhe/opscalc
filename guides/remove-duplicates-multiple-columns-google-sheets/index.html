@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Remove Duplicates Across Multiple Google Sheets Columns</title>
+  <meta name="description" content="Identify duplicate Google Sheets rows using two or more columns, such as name and email. Compare a free helper formula with preview-based cleanup.">
+  <link rel="canonical" href="https://jamestianhe.github.io/opscalc/guides/remove-duplicates-multiple-columns-google-sheets/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Remove Duplicates Across Multiple Google Sheets Columns">
+  <meta property="og:description" content="Identify duplicate Google Sheets rows using two or more columns, such as name and email. Compare a free helper formula with preview-based cleanup.">
+  <meta property="og:url" content="https://jamestianhe.github.io/opscalc/guides/remove-duplicates-multiple-columns-google-sheets/">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/opscalc/assets/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Remove Duplicates Across Multiple Google Sheets Columns",
+      "description": "Identify duplicate Google Sheets rows using two or more columns, such as name and email. Compare a free helper formula with preview-based cleanup.",
+      "url": "https://jamestianhe.github.io/opscalc/guides/remove-duplicates-multiple-columns-google-sheets/",
+      "inLanguage": "en",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jamestianhe.github.io/opscalc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All tools",
+          "item": "https://jamestianhe.github.io/opscalc/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SheetDedupe Pro",
+          "item": "https://jamestianhe.github.io/opscalc/tools/sheetdedupe-pro/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Multiple-column duplicates",
+          "item": "https://jamestianhe.github.io/opscalc/guides/remove-duplicates-multiple-columns-google-sheets/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamestianhe.github.io/opscalc/tools/sheetdedupe-pro/#software",
+      "name": "SheetDedupe Pro",
+      "description": "Preview and highlight duplicate rows in Google Sheets before deleting them. Learn what Google Sheets offers for free and what SheetDedupe Pro adds.",
+      "url": "https://jamestianhe.github.io/opscalc/tools/sheetdedupe-pro/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Google Sheets",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/PreOrder"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro one-time license",
+          "price": "12",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/PreOrder"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to remove Google Sheets duplicates across multiple columns",
+      "description": "Identify duplicate Google Sheets rows using two or more columns, such as name and email. Compare a free helper formula with preview-based cleanup.",
+      "mainEntityOfPage": "https://jamestianhe.github.io/opscalc/guides/remove-duplicates-multiple-columns-google-sheets/",
+      "author": {
+        "@type": "Person",
+        "name": "James He"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://jamestianhe.github.io/opscalc/tools/sheetdedupe-pro/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I ignore columns that should not affect matching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose only the identifying columns. For example, leave out an import timestamp if it differs for every copy of the same customer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free SheetDedupe tier support multiple-column matching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Multi-column key matching is included in Pro. The free tier scans up to 500 rows using a single column."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are blank rows treated as duplicates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Repeated blank rows can look identical to a duplicate checker. Remove irrelevant empty rows or limit the selected range before scanning."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/opscalc/">OpsCalc</a>
+    <nav aria-label="Main"><a href="/opscalc/tools/">All tools</a><a href="/opscalc/#calculators">Calculators</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/opscalc/">Home</a></li><li><a href="/opscalc/tools/">All tools</a></li><li><a href="/opscalc/tools/sheetdedupe-pro/">SheetDedupe Pro</a></li><li><span aria-current="page">Multiple-column duplicates</span></li></ol></nav>
+    <header class="intro">
+      <h1>How to remove Google Sheets duplicates across multiple columns</h1>
+      <p class="lead">A duplicate is often defined by a combination of fields. Two customers can share a name, while the same name and email together may indicate a repeated record.</p>
+    </header>
+<p class="pointer">Coming soon: <a href="/opscalc/tools/sheetdedupe-pro/">SheetDedupe Pro</a></p><article><h2>Use the built-in Google Sheets tool</h2>
+<ol><li>Select your range, including its header row.</li><li>Choose <strong>Data</strong>, <strong>Data cleanup</strong>, and <strong>Remove duplicates</strong>.</li><li>Mark the header option and select only the columns that define a duplicate.</li><li>Confirm the operation.</li></ol>
+<p>If you select every column, rows must match across the entire record. If you select only a few, Google compares just those fields.</p>
+<h2>Flag combinations with a helper column</h2>
+<p>For a list with names in column A and email addresses in column B, enter this formula in column C:</p>
+<pre><code>=COUNTIFS(A$2:A$500,A2,B$2:B$500,B2)</code></pre>
+<p>Copy it down the range. Values greater than 1 show that the combination occurs more than once. To flag only later occurrences, change the ranges so they end at the current row:</p>
+<pre><code>=COUNTIFS(A$2:A2,A2,B$2:B2,B2)&gt;1</code></pre>
+<h2>Decide which record to keep</h2>
+<p>Before deleting, sort or inspect repeated groups. One copy may contain a newer phone number or a useful note. SheetDedupe Pro lets you keep the first or the last record, and its Pro license adds matching on multiple columns. For example, you can compare first name, last name, and email together.</p>
+<p>The free version of SheetDedupe Pro is limited to one matching column. The add-on is not yet available while Google reviews it.</p>
+<h2>Preserve the original data</h2>
+<p>Make a backup copy first. If you used formulas to flag rows, remove the helper column only after confirming the result. You can also use Google Sheets version history to recover an earlier version of the spreadsheet.</p><section class="faq"><h2>Frequently asked questions</h2><h3>Can I ignore columns that should not affect matching?</h3><p>Yes. Choose only the identifying columns. For example, leave out an import timestamp if it differs for every copy of the same customer.</p><h3>Does the free SheetDedupe tier support multiple-column matching?</h3><p>No. Multi-column key matching is included in Pro. The free tier scans up to 500 rows using a single column.</p><h3>Are blank rows treated as duplicates?</h3><p>Repeated blank rows can look identical to a duplicate checker. Remove irrelevant empty rows or limit the selected range before scanning.</p></section><section><h2>Use SheetDedupe Pro for this task</h2><div class="cta"><div><span class="btn disabled" aria-disabled="true">Coming soon to Google Workspace Marketplace</span></div><p>This add-on is awaiting Google review and cannot be installed from the Marketplace yet. We recommend waiting before buying a license. <a href="https://onehandmen.gumroad.com/l/pjbaoj">View license details on Gumroad</a>.</p></div></section><section><h2>Related reading</h2><ul class="links"><li><a href="/opscalc/tools/sheetdedupe-pro/">SheetDedupe Pro: features and pricing</a></li><li><a href="/opscalc/guides/find-fuzzy-duplicates-google-sheets/">How to find fuzzy duplicates in Google Sheets</a></li></ul></section></article>
+  </main>
+  <footer><div class="wrap footer">
+    <span>Published by James He, the developer and seller of the products described here.</span>
+    <nav aria-label="Footer"><a href="/opscalc/">OpsCalc home</a><a href="/opscalc/tools/">All tools</a><a href="https://apify.com/clinky_screw">Apify actors</a></nav>
+  </div></footer>
+</body>
+</html>
